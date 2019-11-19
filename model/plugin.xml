@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+<plugin>
+	<extension point="org.eclipse.emf.ecore.generated_package">
+		<package 
+			uri = "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
+			class = "hu.blackbelt.judo.meta.jcl.jcldsl.JcldslPackage"
+			genModel = "model/generated/JclDsl.genmodel" />
+	</extension>
+</plugin>

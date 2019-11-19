@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcldsl:BinaryOperation xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jcldsl="http://www.blackbelt.hu/judo/meta/psm/jcl/JclDsl" operator="*">
+  <leftOperand xsi:type="jcldsl:BinaryOperation" operator="*">
+    <leftOperand xsi:type="jcldsl:NavigationExpression" base="self">
+      <features name="quantity"/>
+    </leftOperand>
+    <rightOperand xsi:type="jcldsl:NavigationExpression" base="self">
+      <features name="unitPrice"/>
+    </rightOperand>
+  </leftOperand>
+  <rightOperand xsi:type="jcldsl:BinaryOperation" operator="-">
+    <leftOperand xsi:type="jcldsl:IntegerLiteral" value="1"/>
+    <rightOperand xsi:type="jcldsl:NavigationExpression" base="self">
+      <features name="discount"/>
+    </rightOperand>
+  </rightOperand>
+</jcldsl:BinaryOperation>

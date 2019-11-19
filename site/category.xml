@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <description>
+      To install these features, point Eclipse at this site.
+   </description>
+
+    <category-def name="jcl" label="Judo Jcl Model">
+       <description>
+          Judo Jcl Model Update Site: contains all features in this build.
+       </description>
+    </category-def>
+    <category-def name="jcl_source" label="Judo Jcl Model Source">
+       <description>
+          Judo Jcl Model source code.
+       </description>
+    </category-def>
+
+   <feature id="hu.blackbelt.judo.meta.jcl.feature">
+      <category name="jcl"/>
+   </feature>
+
+   <feature id="hu.blackbelt.judo.meta.jcl.feature.source">
+      <category name="jcl_source"/>
+   </feature>
+
+   <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
+   <!-- The tycho plugin 1.5.0 will fix it -->
+   <repository-reference location="http://download.eclipse.org/epsilon/updates/" enabled="true" />
+   <repository-reference location="http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/" enabled="true" />
+   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.develop_00011" enabled="true" />
+</site>
