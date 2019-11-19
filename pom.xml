@@ -54,7 +54,7 @@
     
 	<properties>
         <project-shortname>judo-meta-jcl</project-shortname>
-        <project-repositoryId>BlackBeltTechnology/judo-meta-psm-jcl</project-repositoryId>
+        <project-repositoryId>BlackBeltTechnology/judo-meta-jcl</project-repositoryId>
         <osgi-default-import>
 			org.osgi.framework;version="[1.8,2.0)",
 			!lombok,
