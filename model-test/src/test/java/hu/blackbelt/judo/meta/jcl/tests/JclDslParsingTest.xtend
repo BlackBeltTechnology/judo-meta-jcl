@@ -17,10 +17,20 @@ class JclDslParsingTest {
 	ParseHelper<JclExpression> parseHelper
 	
 	@Test
+	def void comment() {
+		parseHelper.parse('''
+			// single line comment
+			a = 1
+			/* multi
+			line
+			comment*/
+			'''		
+		)
+	}
+	
+	@Test
 	def void loadModel() {
-		val result = parseHelper.parse('''
-			= 1/2
-		''')
+		val result = parseHelper.parse("a = 1/2") as Assignment
 		Assertions.assertNotNull(result)
 		val errors = result.eResource.errors
 		Assertions.assertTrue(errors.isEmpty, '''Unexpected errors: «errors.join(", ")»''')
