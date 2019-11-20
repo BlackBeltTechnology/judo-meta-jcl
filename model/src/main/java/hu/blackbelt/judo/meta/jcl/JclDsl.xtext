@@ -1,6 +1,5 @@
 grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
 
-import "http://www.eclipse.org/emf/2002/Ecore" as ecore
 //import "http://www.blackbelt.hu/judo/meta/jql/JqlDsl" as jqldsl
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
@@ -8,9 +7,13 @@ JclAction returns JclAction:
     (statements+=Statement)*;
     
 Statement:
-	 Declaration ';'?
-	 | Assignment ';'?
+	 Declaration
+	 | Assignment
 	 | Block
+	 | IfStatement
+	 | ForStatement
+	 | WhileStatement
+	 | ReturnStatement
 ;
 
 Block:
@@ -22,7 +25,29 @@ Declaration:
 ;
 
 Assignment:
-	name=ValidId ':=' right=Expression
+	Reference ':=' right=Expression
+;
+
+Reference:
+	ValidId ('.' ValidId)?
+;
+
+IfStatement:
+	'if' '(' if=Expression ')' 
+	then=Statement
+	(=>'else' else=Statement)?
+;
+
+ForStatement:
+	'for' '(' variable=ValidId 'in' references=Expression ')' statement=Statement
+;
+
+WhileStatement:
+	'while' '(' expression=Expression ')' statement=Statement
+;
+
+ReturnStatement:
+	{ReturnStatement} 'return' (expression=Expression)?
 ;
 
 OpArray:
