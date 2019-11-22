@@ -45,6 +45,10 @@ public class JclModelLoadITest {
                 mavenBundle(maven()
                         .groupId("hu.blackbelt.judo.meta")
                         .artifactId("hu.blackbelt.judo.meta.jcl.osgi")
+                        .versionAsInProject()),
+                mavenBundle(maven()
+                        .groupId("hu.blackbelt.judo.meta")
+                        .artifactId("hu.blackbelt.judo.meta.jql.osgi")
                         .versionAsInProject())) ;
     }
 
