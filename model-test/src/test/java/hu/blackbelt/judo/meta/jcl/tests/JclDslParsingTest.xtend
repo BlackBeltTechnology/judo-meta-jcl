@@ -1,16 +1,21 @@
 package hu.blackbelt.judo.meta.jcl.tests
 
 import com.google.inject.Inject
+import hu.blackbelt.judo.meta.jcl.jcldsl.AddStatement
 import hu.blackbelt.judo.meta.jcl.jcldsl.Assignment
 import hu.blackbelt.judo.meta.jcl.jcldsl.Block
+import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction
+import hu.blackbelt.judo.meta.jcl.jcldsl.QualifiedCallStatement
+import hu.blackbelt.judo.meta.jcl.jcldsl.RemoveStatement
 import hu.blackbelt.judo.meta.jcl.jcldsl.Statement
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression
+import hu.blackbelt.judo.meta.jql.jqldsl.StringLiteral
+import org.eclipse.emf.ecore.EObject
 import org.eclipse.xtext.testing.InjectWith
 import org.eclipse.xtext.testing.extensions.InjectionExtension
 import org.eclipse.xtext.testing.util.ParseHelper
-import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.^extension.ExtendWith
 
@@ -21,7 +26,7 @@ import static extension org.junit.jupiter.api.Assertions.*
 class JclDslParsingTest {
 	@Inject
 	ParseHelper<JclAction> parseHelper
-	
+
 	@Test
 	def void comment() {
 		'''
@@ -30,9 +35,9 @@ class JclDslParsingTest {
 			/* multi
 			line
 			comment*/
-			'''.parse		
+		'''.parse
 	}
-	
+
 	@Test
 	def void declaration() {
 		val declaration = "var integer min".parseStatement as Declaration
@@ -40,27 +45,74 @@ class JclDslParsingTest {
 		"integer".assertEquals(declaration.type.name)
 		val multi = "var Product[] products".parseStatement as Declaration
 		multi.multi.assertTrue
-		
+
 	}
-	
+
 	@Test
 	def void assignment() {
 		val assignDeclaration = "var integer max := 10".parseStatement as Declaration
+		assignDeclaration.noErrors
 		val simpleAssign = "max := 20".parseStatement
+		simpleAssign.noErrors
 		val reAssign = "min := max".parseStatement as Assignment
+		reAssign.noErrors
 		val multi = '''
 			var model::entities::Product[] products := model::entities::Product
 		'''.parseStatement as Declaration
 		multi.name.assertEquals("products")
 		multi.multi.assertTrue
 		"Product".assertEquals((multi.right as NavigationExpression).base.name)
-		}
+		val memberAssign = "person.sibling.name := 'John Doe'".parseStatement as Assignment
+		"person".assertEquals(memberAssign.left.reference)
+		"sibling".assertEquals(memberAssign.left.members.get(0))
+		"name".assertEquals(memberAssign.left.members.get(1))
+		"John Doe".assertEquals((memberAssign.right as StringLiteral).value)
+	}
 	
 	@Test
+	def void assignOperation() {
+		var op = "var integer x := valami.operation(new Other(2)) < 4".parseStatement
+		op.noErrors
+	}
+
+	@Test
+	def void addStatement() {
+		val simpleAdd = "person.children += child".parseStatement as AddStatement
+		"person".assertEquals(simpleAdd.left.reference)
+		"children".assertEquals(simpleAdd.left.members.get(0))
+		"child".assertEquals(simpleAdd.right.reference)
+	}
+
+	@Test
+	def void createStatement() {
+		val declarationCreate = "var person := new Person ( name := 'John Doe', age := '20' )".
+			parseStatement as Declaration
+		declarationCreate.noErrors
+		"person".assertEquals(declarationCreate.name)
+		val createStatement = declarationCreate.right as CreateStatement
+		"Person".assertEquals(createStatement.type.name)
+		2.assertEquals(createStatement.assignments.size)
+		assertNull(createStatement.value)
+		val createInCreate = "var p := new Person (other := new Other())".parseStatement
+		createInCreate.noErrors
+	}
+
+	@Test
+	def void removeStatement() {
+		val simpleAdd = "person.children -= child".parseStatement as RemoveStatement
+		"person".assertEquals(simpleAdd.left.reference)
+		"children".assertEquals(simpleAdd.left.members.get(0))
+		"child".assertEquals(simpleAdd.right.reference)
+	}
+
+	@Test
 	def void block() {
-		var block = "{ 'My first block' | }".parse;
-		block = "{ 'My first block' | var integer max }".parse
-		var action ='''
+		var block = "{ 'My first block' | }".parseStatement as Block;
+		"My first block".assertEquals(block.title)
+		block = "{ 'My first block' | var integer max }".parseStatement as Block
+		"My first block".assertEquals(block.title)
+		1.assertEquals(block.action.statements.size)
+		var action = '''
 			{ "My first block" | 
 				var integer max := 10
 				var model::types::integer min := 10 * max
@@ -85,41 +137,79 @@ class JclDslParsingTest {
 		assertEquals("My second block", block2.title)
 		assertNull(block2.action);
 	}
-	
+
 	@Test
 	def void loadModel() {
 		val result = parseHelper.parse("var integer min")
-		Assertions.assertNotNull(result)
-		val errors = result.eResource.errors
-		assertTrue(errors.isEmpty, '''Unexpected errors: «errors.join(", ")»''')
+		result.noErrors
 	}
-	
+
 	@Test
 	def void ifStatement() {
 		val simpleIf = "if (a < 2) a := a + 1".parseStatement
+		simpleIf.noErrors
+		val simpleIfElse = "if (a < 2) a := a + 1 else if (a = 1) a := 2 else a := 3 ".parseStatement
+		simpleIfElse.noErrors
 		val blockIf = "if (b) { c := true }".parseStatement
+		blockIf.noErrors
 		val simpleElse = '''
-		if (a < 2) {
-			a := a+1
-			b := b-1
-		} else b := b+1
-		'''.parseStatement		
+			if (a < 2) {
+				a := a+1
+				b := b-1
+			} else b := b+1
+		'''.parseStatement
+		simpleElse.noErrors
 	}
-	
+
 	@Test
 	def void forStatement() {
 		var simpleFor = "for (ref in references) ref.attr := 'value'".parseStatement
-		assertNotNull(simpleFor)
-		val errors = simpleFor.eResource.errors
-		assertTrue(errors.isEmpty, '''Unexpected errors: «errors.join(", ")»''')
-		
+		simpleFor.noErrors
+	}
+
+	@Test
+	def void qualifiedCallStatement() {
+		val simpleCall = "onObject.operation()".parseStatement as QualifiedCallStatement
+		simpleCall.noErrors
+		val singleParam = "anObject.operation(20)".parseStatement as QualifiedCallStatement
+		singleParam.noErrors
+		val createParam = "anObject.operation(new IntegerWrapper(20))".parseStatement as QualifiedCallStatement
+		createParam.noErrors
+		val twoParam = "anObject.operation(1)".parseStatement as QualifiedCallStatement
+		twoParam.noErrors
+		val mixedParam = "anObject.operation(x < 2).op(new Person(name := 'John Doe', other := new Other()))".parseStatement as QualifiedCallStatement
+		mixedParam.noErrors
+		val chainedCall = "onObject.operation().stuff.op2()".parseStatement as QualifiedCallStatement
+		chainedCall.noErrors		
+		val functionOperation = "demo::pack::A.operation(new Boolean(Person!sort()!head().age < 22))".parseStatement as QualifiedCallStatement
+		functionOperation.noErrors
 	}
 	
+	@Test
+	def void lambdaCall() {
+		val filter = '''
+			var integer a := 
+				self.Product
+					!filter(
+						p | p.a < 
+							p.operation().op2(new pack::B(q := 1)).attr)
+					!count()
+		'''.parseStatement
+		filter.noErrors
+	}
+
 	def Statement parseStatement(CharSequence s) {
 		s.parse.statements.get(0)
 	}
-	
+
 	def JclAction parse(CharSequence s) {
 		parseHelper.parse(s);
+	}
+
+	def void noErrors(EObject result) {
+		val errors = result.eResource.errors
+		if (!errors.empty) {
+			fail('''Unexpected errors: «errors.join(", ")»''')
+		}
 	}
 }

@@ -4,52 +4,80 @@ grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
 JclAction returns JclAction:
-    (statements+=Statement)*;
-    
+	(statements+=Statement)*;
+
+QualifiedCallStatement:
+	base=QualifiedName CallExtension;
+
+UnqualifiedCallStatement:
+	base=OperationCall CallExtension;
+
+fragment CallExtension:
+	('!' functions+=FunctionCall)*
+	(('.' | '=>' | '->') features+=Feature)*;
+
+@Override
+Feature:
+	{Feature} name=ID (-> '!' functions+=FunctionCall)*
+	| call=OperationCall;
+
+OperationCall:
+	name=ID '(' (create=CreateStatement | expr=Expression)? ')' (-> '!' functions+=FunctionCall)*;
+
 Statement:
-	 Declaration
-	 | Assignment
-	 | Block
-	 | IfStatement
-	 | ForStatement
-	 | WhileStatement
-	 | ReturnStatement
-;
+	Declaration
+	| Assignment
+	| Block
+	| IfStatement
+	| ForStatement
+	| WhileStatement
+	| ReturnStatement
+	| AddStatement
+	| RemoveStatement
+	| UnqualifiedCallStatement
+	| QualifiedCallStatement;
 
 Block:
-	{Block} '{' (title=STRING '|')? action=(JclAction)'}'
-;
+	'{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-	'var' type=QualifiedName multi?=OpArray? name=ValidId (':=' right=Expression)?
-;
-
-Assignment:
-	Reference ':=' right=Expression
-;
-
-Reference:
-	ValidId ('.' ValidId)?
-;
-
-IfStatement:
-	'if' '(' if=Expression ')' 
-	then=Statement
-	(=>'else' else=Statement)?
-;
-
-ForStatement:
-	'for' '(' variable=ValidId 'in' references=Expression ')' statement=Statement
-;
-
-WhileStatement:
-	'while' '(' expression=Expression ')' statement=Statement
-;
-
-ReturnStatement:
-	{ReturnStatement} 'return' (expression=Expression)?
-;
+	'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' Right)?;
 
 OpArray:
-	'[]'
-;
+	'[]';
+
+Assignment:
+	left=Reference ':=' Right;
+
+Reference:
+	reference=ValidId (=> ('.' | '->' | '=>') members+=ValidId)*;
+
+IfStatement:
+	'if' '(' if=Expression ')'
+	then=Statement
+	(=> 'else' else=Statement)?;
+
+ForStatement:
+	'for' '(' variable=ValidId 'in' references=Expression ')' statement=Statement;
+
+WhileStatement:
+	'while' '(' expression=Expression ')' statement=Statement;
+
+ReturnStatement:
+	{ReturnStatement} 'return' (=> expression=Expression)?;
+
+AddStatement:
+	left=Reference '+=' right=Reference;
+
+RemoveStatement:
+	left=Reference '-=' right=Reference;
+
+fragment Right:
+	right=(Expression | CreateStatement);
+
+CreateStatement:
+	'new' type=QualifiedName
+	'('
+	=> (value=Expression
+	| assignments+=Assignment (',' assignments+=Assignment)*)?
+	')';

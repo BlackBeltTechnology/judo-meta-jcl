@@ -28,6 +28,7 @@ Export-Package: hu.blackbelt.judo.meta.jcl,
  hu.blackbelt.judo.meta.jcl.parser.antlr.lexer
 Import-Package: hu.blackbelt.judo.meta.jql,
  hu.blackbelt.judo.meta.jql.jqldsl,
+ hu.blackbelt.judo.meta.jql.jqldsl.impl,
  hu.blackbelt.judo.meta.jql.jqldsl.util.builder,
  hu.blackbelt.judo.meta.jql.runtime,
  hu.blackbelt.judo.meta.jql.scoping,
