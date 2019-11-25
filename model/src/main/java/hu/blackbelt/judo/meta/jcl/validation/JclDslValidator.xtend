@@ -3,6 +3,10 @@
  */
 package hu.blackbelt.judo.meta.jcl.validation
 
+import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall
+import hu.blackbelt.judo.meta.jcl.jcldsl.Feature
+import hu.blackbelt.judo.meta.jcl.jcldsl.JcldslPackage
+import org.eclipse.xtext.validation.Check
 
 /**
  * This class contains custom validation rules. 
@@ -11,15 +15,16 @@ package hu.blackbelt.judo.meta.jcl.validation
  */
 class JclDslValidator extends AbstractJclDslValidator {
 	
-//	public static val INVALID_NAME = 'invalidName'
-//
-//	@Check
-//	def checkGreetingStartsWithCapital(Greeting greeting) {
-//		if (!Character.isUpperCase(greeting.name.charAt(0))) {
-//			warning('Name should start with a capital', 
-//					JclDslPackage.Literals.GREETING__NAME,
-//					INVALID_NAME)
-//		}
-//	}
+	@Check
+	def noDanglingNavigation(ExtendedCall call) {	    
+        if (call.right === null) {
+            // no action in the call, so the last feature must be an operation call
+            val features = call.reference.features
+            val lastFeature = features.get(features.size-1) as Feature
+            if (lastFeature.call === null) {
+                error("Dangling navigation", JcldslPackage.Literals.EXTENDED_CALL__REFERENCE);
+            }
+        }
+	}
 	
 }

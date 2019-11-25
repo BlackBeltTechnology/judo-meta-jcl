@@ -1,83 +1,82 @@
 grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
 
-//import "http://www.blackbelt.hu/judo/meta/jql/JqlDsl" as jqldsl
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
 JclAction returns JclAction:
-	(statements+=Statement)*;
-
-QualifiedCallStatement:
-	base=QualifiedName CallExtension;
-
-UnqualifiedCallStatement:
-	base=OperationCall CallExtension;
-
-fragment CallExtension:
-	('!' functions+=FunctionCall)*
-	(('.' | '=>' | '->') features+=Feature)*;
+    (statements+=Statement)*;
 
 @Override
 Feature:
-	{Feature} name=ID (-> '!' functions+=FunctionCall)*
-	| call=OperationCall;
+    {Feature} name=ID (-> '!' functions+=FunctionCall)*
+    | call=OperationCall;
+
+@Override
+NavigationExpression:
+    base=QualifiedName baseCall=NavigationBaseCall? (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
+    features+=Feature)*;
 
 OperationCall:
-	name=ID '(' (create=CreateStatement | expr=Expression)? ')' (-> '!' functions+=FunctionCall)*;
+    name=ID '(' param=CallParameter? ')' (-> '!' functions+=FunctionCall)*;
+
+NavigationBaseCall:
+    {UnqualifiedCall} '(' param=CallParameter? ')'
+;
 
 Statement:
-	Declaration
-	| Assignment
-	| Block
-	| IfStatement
-	| ForStatement
-	| WhileStatement
-	| ReturnStatement
-	| AddStatement
-	| RemoveStatement
-	| UnqualifiedCallStatement
-	| QualifiedCallStatement;
+    Declaration
+    | ExtendedCall
+    | Block
+    | IfStatement
+    | ForStatement
+    | WhileStatement
+    | ReturnStatement
+    | DeleteStatement;
+
+    /* This parser rule allows pure navigation expressions as statements, so that must be validated later. 
+ * (The cause is that the parser greedily parses reference.operation() as a NavigationExpression, 
+ * so we cannot parse that as navigation + operation call.) */
+ExtendedCall:
+    reference=NavigationExpression
+    (operator=(':=' | '+=' | '-=') Right)? ';'?;
 
 Block:
-	'{' (title=STRING '|')? action=(JclAction) '}';
+    '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-	'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' Right)?;
+    'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' Right)? ';'?;
 
 OpArray:
-	'[]';
-
-Assignment:
-	left=Reference ':=' Right;
-
-Reference:
-	reference=ValidId (=> ('.' | '->' | '=>') members+=ValidId)*;
+    '[]';
 
 IfStatement:
-	'if' '(' if=Expression ')'
-	then=Statement
-	(=> 'else' else=Statement)?;
+    'if' '(' if=Expression ')'
+    then=Statement
+    (=> 'else' else=Statement)?;
 
 ForStatement:
-	'for' '(' variable=ValidId 'in' references=Expression ')' statement=Statement;
+    'for' '(' variable=ValidId 'in' references=NavigationExpression ')' statement=Statement;
 
 WhileStatement:
-	'while' '(' expression=Expression ')' statement=Statement;
+    'while' '(' expression=Expression ')' statement=Statement;
 
 ReturnStatement:
-	{ReturnStatement} 'return' (=> expression=Expression)?;
+    {ReturnStatement} 'return' (=> expression=Expression)?;
 
-AddStatement:
-	left=Reference '+=' right=Reference;
-
-RemoveStatement:
-	left=Reference '-=' right=Reference;
+DeleteStatement:
+    'delete' right=NavigationExpression ';'?;
 
 fragment Right:
-	right=(Expression | CreateStatement);
+    right=(Expression | CreateStatement);
+
+CallParameter:
+    {CallParameter} create=CreateStatement | expr=Expression;
 
 CreateStatement:
-	'new' type=QualifiedName
-	'('
-	=> (value=Expression
-	| assignments+=Assignment (',' assignments+=Assignment)*)?
-	')';
+    'new' type=QualifiedName
+    '('
+    => (value=Expression
+    | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
+    ')';
+
+CreateParameter:
+    name=ValidId ':=' Right;
