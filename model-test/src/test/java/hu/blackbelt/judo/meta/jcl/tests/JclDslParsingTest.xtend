@@ -29,7 +29,7 @@ import static extension org.junit.jupiter.api.Assertions.*
 class JclDslParsingTest {
     @Inject
     ParseHelper<JclAction> parseHelper
-
+    
     @Test
     def void comment() {
         '''
@@ -53,8 +53,8 @@ class JclDslParsingTest {
 
     @Test
     def void assignment() {
-        val assignDeclaration = "var integer max := 10".parseStatement as Declaration
-        assignDeclaration.noErrors
+        val assignDeclaration = "var integer max := 2 * 2".parseStatement as Declaration
+        assignDeclaration.noErrors        
         val simpleAssign = "max := 20".parseStatement
         simpleAssign.noErrors
         val reAssign = "min := max".parseStatement as ExtendedCall
@@ -128,7 +128,7 @@ class JclDslParsingTest {
         assertEquals(2, declaration2.type.namespaceElements.size)
         var block2 = action1.statements.get(2) as Block
         assertEquals("My second block", block2.title)
-        assertNull(block2.action);
+        block2.action.statements.empty.assertTrue
     }
 
     @Test

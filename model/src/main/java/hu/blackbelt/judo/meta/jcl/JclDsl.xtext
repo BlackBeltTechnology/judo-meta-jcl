@@ -3,7 +3,7 @@ grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
 JclAction returns JclAction:
-    (statements+=Statement)*;
+    {JclAction} (statements+=Statement)*;
 
 @Override
 Feature:
