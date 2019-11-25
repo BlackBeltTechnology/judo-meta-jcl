@@ -1,8 +1,7 @@
 package hu.blackbelt.judo.meta.jcl.osgi.itest;
 
-import static hu.blackbelt.judo.meta.jcl.osgi.itest.JclKarafFeatureProvider.getRuntimeFeaturesForMetamodel;
 import static hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel.LoadArguments.jclDslLoadArgumentsBuilder;
-
+import static hu.blackbelt.judo.meta.jcl.osgi.itest.JclKarafFeatureProvider.getRuntimeFeaturesForMetamodel;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -12,13 +11,9 @@ import static org.ops4j.pax.exam.OptionUtils.combine;
 import static org.ops4j.pax.swissbox.core.BundleUtils.getBundle;
 
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.StringWriter;
-import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.UUID;
 
@@ -54,7 +49,6 @@ import hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel;
 import hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel.JclDslValidationException;
 import hu.blackbelt.judo.meta.jql.jqldsl.BinaryOperation;
 import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression;
-import hu.blackbelt.judo.meta.jql.jqldsl.runtime.JqlDslModel.JqlDslValidationException;
 import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
 
 @RunWith(PaxExam.class)
