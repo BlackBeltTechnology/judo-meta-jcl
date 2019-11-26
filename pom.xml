@@ -54,7 +54,7 @@
     
 	<properties>
         <project-shortname>judo-meta-jcl</project-shortname>
-        <project-repositoryId>BlackBeltTechnology/judo-meta-psm-jcl</project-repositoryId>
+        <project-repositoryId>BlackBeltTechnology/judo-meta-jcl</project-repositoryId>
         <osgi-default-import>
 			org.osgi.framework;version="[1.8,2.0)",
 			!lombok,
@@ -83,7 +83,6 @@
 
 		<emf-genmodel-generator-version>1.0.0.20191105_182930_676cf43_develop</emf-genmodel-generator-version>
 		<judo-genmodel-generator-version>1.0.0.20191105_185759_897db9c_develop</judo-genmodel-generator-version>
-
 
 		<!-- Xtend / Xcore -->
 		<emf-version>2.18.0</emf-version>
@@ -119,6 +118,10 @@
 		<apache-httpclient-karaf-features-version>1.0.1.20191022_114521_71b5cd0_develop</apache-httpclient-karaf-features-version>
 		<pax-exam-version>4.13.1</pax-exam-version>
 		<log4j.configuration>log4j.properties</log4j.configuration>
+
+		<judo-meta-jql-version>1.0.0.20191112_164935_2d7c4d3_develop</judo-meta-jql-version>
+		<judo-meta-jql-import-range>[1.0,1.1)</judo-meta-jql-import-range>
+
 	</properties>
 
 	<build>
@@ -492,6 +495,11 @@
 				<artifactId>hu.blackbelt.judo.meta.jcl.model</artifactId>
 				<version>${project.version}</version>
 			</dependency>
+            <dependency>
+                <groupId>org.eclipse.xtext</groupId>
+                <artifactId>org.eclipse.xtext.testing</artifactId>
+                <version>${xtext-version}</version>
+            </dependency>			
             <dependency>
                 <groupId>org.eclipse.xtext</groupId>
                 <artifactId>xtext-dev-bom</artifactId>

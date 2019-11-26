@@ -35,8 +35,10 @@ Workflow {
 			}
 		}
 		language = StandardLanguage {
+			
 			name = "hu.blackbelt.judo.meta.jcl.JclDsl"
 			fileExtensions = "jcl"
+			referencedResource = "platform:/resource/hu.blackbelt.judo.meta.jql.model/model/generated/JqlDsl.genmodel"
 
             parserGenerator = {
                 options = {
@@ -61,8 +63,8 @@ Workflow {
 			}
 		}
 	}
-
-		// Helper for model
+	
+				// Helper for model
 	component = hu.blackbelt.eclipse.emf.genmodel.generator.helper.HelperGeneratorWorkflow {
 		modelDir = "${rootPath}/${modelDir}"
 		javaGenPath = "${rootPath}/${javaGenPath}"
@@ -79,4 +81,6 @@ Workflow {
 		modelDir = "${rootPath}/${modelDir}"
 		javaGenPath = "${rootPath}/${javaGenPath}"
 	}
+	
+
 }

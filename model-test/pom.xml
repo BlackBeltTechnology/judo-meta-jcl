@@ -23,12 +23,18 @@
 		</dependency>
 
 		<dependency>
+		    <groupId>org.eclipse.xtext</groupId>
+		    <artifactId>org.eclipse.xtext.testing</artifactId>
+		    <scope>test</scope>
+		</dependency>
+		
+		<dependency>
 			<groupId>org.eclipse.epsilon</groupId>
 			<artifactId>epsilon-core</artifactId>
 			<version>${epsilon-version}</version>
 			<scope>test</scope>
 		</dependency>
-
+		
 		<dependency>
 			<groupId>org.eclipse.epsilon</groupId>
 			<artifactId>epsilon-emf</artifactId>
@@ -39,7 +45,6 @@
 		<dependency>
 			<groupId>org.eclipse.jdt</groupId>
 			<artifactId>org.eclipse.jdt.core</artifactId>
-			<version>3.10.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.eclipse.jdt</groupId>
