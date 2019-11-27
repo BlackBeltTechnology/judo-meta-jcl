@@ -5,17 +5,7 @@ Bundle-SymbolicName: model;singleton:=true
 Bundle-Version: 0.0.1.qualifier
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Bundle-ActivationPolicy: lazy
-Export-Package: hu.blackbelt.judo.meta.jcl,
- hu.blackbelt.judo.meta.jcl.generator,
- hu.blackbelt.judo.meta.jcl.jcldsl,
- hu.blackbelt.judo.meta.jcl.jcldsl.impl,
- hu.blackbelt.judo.meta.jcl.jcldsl.util,
- hu.blackbelt.judo.meta.jcl.parser.antlr,
- hu.blackbelt.judo.meta.jcl.parser.antlr.internal,
- hu.blackbelt.judo.meta.jcl.scoping,
- hu.blackbelt.judo.meta.jcl.serializer,
- hu.blackbelt.judo.meta.jcl.services,
- hu.blackbelt.judo.meta.jcl.validation
+Export-Package: hu.blackbelt.judo.meta.jcl
 Require-Bundle: org.antlr.runtime;bundle-version="[3.2.0,3.2.1)",
  org.eclipse.emf.common,
  org.eclipse.emf.ecore,

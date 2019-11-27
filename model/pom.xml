@@ -136,6 +136,11 @@
 
 	<dependencies>
 		<dependency>
+	            <groupId>hu.blackbelt.judo.meta</groupId>
+	            <artifactId>hu.blackbelt.judo.meta.jql.model</artifactId>
+	            <version>${judo-meta-jql-version}</version>
+	        </dependency>
+		<dependency>
 			<groupId>com.google.inject</groupId>
 			<artifactId>guice</artifactId>
 		</dependency>
