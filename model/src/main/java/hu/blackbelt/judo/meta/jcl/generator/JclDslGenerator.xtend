@@ -3,10 +3,20 @@
  */
 package hu.blackbelt.judo.meta.jcl.generator
 
+import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration
+import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall
+import hu.blackbelt.judo.meta.jcl.jcldsl.ForStatement
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction
+import hu.blackbelt.judo.meta.jcl.jcldsl.Statement
+import hu.blackbelt.judo.meta.jcl.jcldsl.WhileStatement
+import hu.blackbelt.judo.meta.jql.jqldsl.JqlExpression
+import javax.inject.Inject
 import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.xtext.generator.AbstractGenerator
 import org.eclipse.xtext.generator.IFileSystemAccess2
 import org.eclipse.xtext.generator.IGeneratorContext
+import org.eclipse.xtext.serializer.ISerializer
+import hu.blackbelt.judo.meta.jcl.jcldsl.Block
 
 /**
  * Generates code from your model files on save.
@@ -15,6 +25,9 @@ import org.eclipse.xtext.generator.IGeneratorContext
  */
 class JclDslGenerator extends AbstractGenerator {
 
+@Inject
+extension ISerializer serializer;
+
 	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
 //		fsa.generateFile('greetings.txt', 'People to greet: ' + 
 //			resource.allContents
@@ -22,4 +35,57 @@ class JclDslGenerator extends AbstractGenerator {
 //				.map[name]
 //				.join(', '))
 	}
+    
+    def compile(JclAction action) {
+        '''
+        «FOR statement : action.statements»
+        «statement.compile»;
+        «ENDFOR»
+        '''
+    }
+    
+    def compile(Statement statement) {
+        switch statement {
+            Declaration : statement.compile
+            ForStatement : statement.compile   
+            WhileStatement : statement.compile 
+            ExtendedCall : statement.compile
+            Block: statement.compile
+        }
+    }
+    
+    def compile(Block block) {
+        '''{ «block.action.compile» 
+}'''
+    }
+    
+    def compile(ExtendedCall call) {
+        '''
+            «call.reference.serialize» «call.operator != null ? call.operator : ""» «call.right.serialize»
+        '''
+    }
+    
+    def compile(ForStatement forStatement) {
+        '''
+        for (Object «forStatement.variable» : «forStatement.references.serialize») {
+            «forStatement.statement.compile»
+        }'''
+    }
+    
+    def compile(Declaration declaration) {
+        '''
+            Object «declaration.name»;
+            «IF declaration.right instanceof JqlExpression»
+            	«declaration.name» = evalExpression("«serializer.serialize(declaration.right).trim»")
+            «ENDIF»'''
+    }
+    
+    def compile(WhileStatement whileStatement) {
+        '''
+            while (evalExpression("«whileStatement.expression.serialize»")) {
+                «whileStatement.statement.compile»
+            } 
+        '''
+    }
+    
 }
