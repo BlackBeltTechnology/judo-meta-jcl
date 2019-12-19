@@ -23,12 +23,17 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.^extension.ExtendWith
 
 import static extension org.junit.jupiter.api.Assertions.*
+import hu.blackbelt.judo.meta.jcl.generator.JclDslGenerator
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature
 
 @ExtendWith(InjectionExtension)
 @InjectWith(JclDslInjectorProvider)
 class JclDslParsingTest {
     @Inject
     ParseHelper<JclAction> parseHelper
+    
+    @Inject
+    JclDslGenerator generator
     
     @Test
     def void comment() {
@@ -72,7 +77,7 @@ class JclDslParsingTest {
 
     @Test
     def void assignOperation() {
-        var op = "var integer x := valami.operation(new Other(2)) < 4".parseStatement
+        var op = "var boolean x := valami.operation(new Other(2)).a < 4".parseStatement
         op.noErrors
     }
 
@@ -164,7 +169,7 @@ class JclDslParsingTest {
     def void qualifiedCallStatement() {
         val simpleCall = "onObject.operation()".parseStatement as ExtendedCall
         simpleCall.noErrors
-        var feature = simpleCall.reference.features.get(0) as Feature
+        var feature = simpleCall.reference.features.get(0) as JclFeature
         "operation".assertEquals(feature.call.name)
         val singleParam = "anObject.operation(20)".parseStatement as ExtendedCall
         singleParam.noErrors
@@ -209,6 +214,34 @@ class JclDslParsingTest {
             		!count()
         '''.parseStatement
         filter.noErrors
+    }
+    
+    @Test
+    def void generation() {
+        var action = '''
+            var boolean a := 1 < 2
+            for (p in demo::pack::Person)
+               var Person p2 := p
+            while (a < 100) {
+                a.op(a-1).attr := 100
+            }            
+        '''.parse
+        action.noErrors
+        print(generator.compile(action))
+                
+        var action2 = '''
+           var Order[] orders := Order!filter(o | o.orderDate > NOW - 2[weeks])
+           var Product[] missingProducts
+           for (p in orders.items.product) {
+               if (p.unitsInStock = 0) {
+                   missingProducts += p                   
+               }
+           }
+        '''.parse
+        action2.noErrors
+        print(generator.compile(action2))
+
+        
     }
 
     def Statement parseStatement(CharSequence s) {

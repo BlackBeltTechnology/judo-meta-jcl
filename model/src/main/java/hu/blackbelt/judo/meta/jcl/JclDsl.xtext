@@ -6,12 +6,12 @@ JclAction returns JclAction:
     {JclAction} (statements+=Statement)*;
 
 @Override
-Feature:
+Feature returns JclFeature:
     {Feature} name=ID (-> '!' functions+=FunctionCall)*
     | call=OperationCall;
 
 @Override
-NavigationExpression:
+NavigationExpression returns JclNavigationExpression:
     base=QualifiedName baseCall=NavigationBaseCall? (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
     features+=Feature)*;
 
