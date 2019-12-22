@@ -25,12 +25,12 @@
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.0.20191112_164935_2d7c4d3_develop"/>
 	  </location>
 	  	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-genmodel-generator/1.0.0.20191105_183255_7673428_develop"/>
-		  <unit id="hu.blackbelt.judo.eclipse.emf.genmodel.generator.feature.feature.group" version="1.0.0.20191105_183255_7673428_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-genmodel-generator/1.0.0.20191222_154320_f477d91_develop"/>
+		  <unit id="hu.blackbelt.judo.eclipse.emf.genmodel.generator.feature.feature.group" version="1.0.0.20191222_154320_f477d91_develop"/>
 	  </location>
 	  	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/emf-genmodel-generator/1.0.0.20191105_182930_676cf43_develop"/>
-		  <unit id="hu.blackbelt.eclipse.emf.genmodel.generator.feature.feature.group" version="1.0.0.20191105_182930_676cf43_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/emf-genmodel-generator/1.0.0.20191222_154354_a61f75c_develop"/>
+		  <unit id="hu.blackbelt.eclipse.emf.genmodel.generator.feature.feature.group" version="1.0.0.20191222_154354_a61f75c_develop"/>
 	  </location>
 
   </locations>
