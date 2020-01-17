@@ -25,6 +25,7 @@ import org.junit.jupiter.api.^extension.ExtendWith
 import static extension org.junit.jupiter.api.Assertions.*
 import hu.blackbelt.judo.meta.jcl.generator.JclDslGenerator
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression
 
 @ExtendWith(InjectionExtension)
 @InjectWith(JclDslInjectorProvider)
@@ -69,10 +70,10 @@ class JclDslParsingTest {
         '''.parseStatement as Declaration
         multi.name.assertEquals("products")
         multi.multi.assertTrue
-        "Product".assertEquals((multi.right as NavigationExpression).base.name)
+        "Product".assertEquals(((multi.right as JclExpression).expression as NavigationExpression).base.name)
         val memberAssign = "person.sibling.name := 'John Doe'".parseStatement as ExtendedCall
         "person".assertEquals(memberAssign.reference.base.name)
-        "John Doe".assertEquals((memberAssign.right as StringLiteral).value)
+        "John Doe".assertEquals(((memberAssign.right as JclExpression).expression as StringLiteral).value)
     }
 
     @Test
@@ -83,6 +84,8 @@ class JclDslParsingTest {
 
     @Test
     def void createStatement() {
+        val standaloneCreate = "new demo::services::CommentInfo(text := 'commentTextValue')".parseStatement as CreateStatement
+        standaloneCreate.noErrors
         val declarationCreate = "var person := new Person ( name := 'John Doe', age := '20' )".
             parseStatement as Declaration
         declarationCreate.noErrors
@@ -94,14 +97,34 @@ class JclDslParsingTest {
         val createInCreate = "var p := new Person (other := new Other())".parseStatement
         createInCreate.noErrors
     }
+    
+    @Test
+    def void createStatementMultiContainment() {
+        val createInCreate = "var p := new Person (other := new Other[] { new Other( name := 'Other1' ), new Other( name := 'Other2', age := (2+2) ) })".parseStatement
+        createInCreate.noErrors
+    }
 
     @Test
     def void removeStatement() {
         val simpleAdd = "person.children -= child".parseStatement as ExtendedCall
         "person".assertEquals(simpleAdd.reference.base.name)
         "children".assertEquals(simpleAdd.reference.features.get(0).name)
-        "child".assertEquals((simpleAdd.right as NavigationExpression).base.name)
+        "child".assertEquals(((simpleAdd.right as JclExpression).expression as NavigationExpression).base.name)
     }
+    
+    @Test
+    def void deleteStatement() {
+        val simpleDelete = "delete person".parseStatement
+        val qualifiedDelete = "model::entities::Product".parseStatement
+        
+    }
+    
+    @Test
+    def void unsetStatement() {
+        var statement = "unset product.category".parseStatement
+        print(statement)       
+    }
+    
 
     @Test
     def void block() {

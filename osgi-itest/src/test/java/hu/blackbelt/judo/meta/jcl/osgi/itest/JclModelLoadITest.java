@@ -45,6 +45,7 @@ import com.google.inject.Injector;
 import hu.blackbelt.judo.meta.jcl.JclDslStandaloneSetupGenerated;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression;
 import hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel;
 import hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel.JclDslValidationException;
 import hu.blackbelt.judo.meta.jql.jqldsl.BinaryOperation;
@@ -90,7 +91,7 @@ public class JclModelLoadITest {
         Iterator<EObject> iterator = jclResource.getContents().iterator();
         JclAction action = (JclAction) iterator.next();
         Declaration declaration = (Declaration) action.getStatements().get(0);
-        JqlExpression jqlExpression = (JqlExpression) declaration.getRight();
+        JqlExpression jqlExpression = (JqlExpression) ((JclExpression)declaration.getRight()).getExpression();
         assertTrue(jqlExpression instanceof BinaryOperation);
         JclDslModel jclDslModel = JclDslModel.loadJclDslModel(jclDslLoadArgumentsBuilder()
 		 .uri(uri)
