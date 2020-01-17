@@ -30,26 +30,28 @@ Statement:
     | ForStatement
     | WhileStatement
     | ReturnStatement
-    | DeleteStatement;
+    | UnsetStatement
+    | DeleteStatement
+    | CreateStatement;
 
     /* This parser rule allows pure navigation expressions as statements, so that must be validated later. 
  * (The cause is that the parser greedily parses reference.operation() as a NavigationExpression, 
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
     reference=NavigationExpression
-    (operator=(':=' | '+=' | '-=') Right)? ';'?;
+    (operator=(':=' | '+=' | '-=') right=JclAssignable)? ';'?;
 
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' Right)? ';'?;
+    'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' right=JclAssignable)? ';'?;
 
 OpArray:
     '[]';
 
 IfStatement:
-    'if' '(' if=Expression ')'
+    'if' '(' if=JclExpression ')'
     then=Statement
     (=> 'else' else=Statement)?;
 
@@ -57,26 +59,38 @@ ForStatement:
     'for' '(' variable=ValidId 'in' references=NavigationExpression ')' statement=Statement;
 
 WhileStatement:
-    'while' '(' expression=Expression ')' statement=Statement;
+    'while' '(' expression=JclExpression ')' statement=Statement;
 
 ReturnStatement:
-    {ReturnStatement} 'return' (=> expression=Expression)?;
+    {ReturnStatement} 'return' (=> expression=JclExpression)?;
+   
+UnsetStatement:
+    {UnsetStatement} 'unset' (=> expression=NavigationExpression)
+;
 
 DeleteStatement:
     'delete' right=NavigationExpression ';'?;
 
-fragment Right:
-    right=(Expression | CreateStatement);
-
 CallParameter:
-    {CallParameter} create=CreateStatement | expr=Expression;
+    {CallParameter} param = JclAssignable;
 
-CreateStatement:
-    'new' type=QualifiedName
+CreateStatement returns JclAssignable:
+    {CreateStatement} => 'new' type=QualifiedName
     '('
-    => (value=Expression
+    => (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
     ')';
+    
+MultiCreate returns JclAssignable:
+    {MultiCreate} 'new' type=QualifiedName '[]' '{' creates+=JclAssignable (',' creates += JclAssignable)* '}'
+;
 
+JclExpression returns JclAssignable:
+    {JclExpression} expression = Expression
+;
+
+JclAssignable:
+    JclExpression | CreateStatement | MultiCreate
+;    
 CreateParameter:
-    name=ValidId ':=' Right;
+    name=ValidId ':=' right=JclAssignable;
