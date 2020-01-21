@@ -14,6 +14,17 @@
           Judo Jcl Model source code.
        </description>
     </category-def>
+    <category-def name="jcl_ide" label="Judo Jcl IDE">
+       <description>
+          Judo Jcl Model IDE integration.
+       </description>
+    </category-def>
+    <category-def name="jcl_ide_source" label="Judo Jcl IDE Source">
+       <description>
+          Judo Jcl Model IDE integration source code
+       </description>
+    </category-def>
+
 
    <feature id="hu.blackbelt.judo.meta.jcl.feature">
       <category name="jcl"/>
@@ -22,6 +33,15 @@
    <feature id="hu.blackbelt.judo.meta.jcl.feature.source">
       <category name="jcl_source"/>
    </feature>
+   
+   <feature id="hu.blackbelt.judo.meta.jcl.ide.feature">
+      <category name="jcl_ide"/>
+   </feature>
+
+   <feature id="hu.blackbelt.judo.meta.jcl.ide.feature.source">
+      <category name="jcl_ide_source"/>
+   </feature>
+
 
    <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
    <!-- The tycho plugin 1.5.0 will fix it -->
