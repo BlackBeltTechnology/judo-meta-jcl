@@ -86,7 +86,7 @@ class JclDslParsingTest {
     def void createStatement() {
         val standaloneCreate = "new demo::services::CommentInfo(text := 'commentTextValue')".parseStatement as CreateStatement
         standaloneCreate.noErrors
-        val declarationCreate = "var person := new Person ( name := 'John Doe', age := '20' )".
+        val declarationCreate = "var Person person := new Person ( name := 'John Doe', age := '20' )".
             parseStatement as Declaration
         declarationCreate.noErrors
         "person".assertEquals(declarationCreate.name)
@@ -94,13 +94,13 @@ class JclDslParsingTest {
         "Person".assertEquals(createStatement.type.name)
         2.assertEquals(createStatement.assignments.size)
         assertNull(createStatement.value)
-        val createInCreate = "var p := new Person (other := new Other())".parseStatement
+        val createInCreate = "var Person p := new Person (other := new Other())".parseStatement
         createInCreate.noErrors
     }
     
     @Test
     def void createStatementMultiContainment() {
-        val createInCreate = "var p := new Person (other := new Other[] { new Other( name := 'Other1' ), new Other( name := 'Other2', age := (2+2) ) })".parseStatement
+        val createInCreate = "var Person p := new Person (other := new Other[] { new Other( name := 'Other1' ), new Other( name := 'Other2', age := (2+2) ) })".parseStatement
         createInCreate.noErrors
     }
 
@@ -239,33 +239,6 @@ class JclDslParsingTest {
         filter.noErrors
     }
     
-    @Test
-    def void generation() {
-        var action = '''
-            var boolean a := 1 < 2
-            for (p in demo::pack::Person)
-               var Person p2 := p
-            while (a < 100) {
-                a.op(a-1).attr := 100
-            }            
-        '''.parse
-        action.noErrors
-        print(generator.compile(action))
-                
-        var action2 = '''
-           var Order[] orders := Order!filter(o | o.orderDate > NOW - 2[weeks])
-           var Product[] missingProducts
-           for (p in orders.items.product) {
-               if (p.unitsInStock = 0) {
-                   missingProducts += p                   
-               }
-           }
-        '''.parse
-        action2.noErrors
-        print(generator.compile(action2))
-
-        
-    }
 
     def Statement parseStatement(CharSequence s) {
         s.parse.statements.get(0)

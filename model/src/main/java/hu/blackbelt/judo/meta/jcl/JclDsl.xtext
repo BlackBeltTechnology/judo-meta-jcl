@@ -45,7 +45,7 @@ Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' right=JclAssignable)? ';'?;
+    'var' type=QualifiedName multi?=OpArray? name=ValidId (':=' right=JclAssignable)? ';'?;
 
 OpArray:
     '[]';

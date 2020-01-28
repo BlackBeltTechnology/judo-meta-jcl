@@ -10,21 +10,23 @@ import org.eclipse.xtext.validation.Check
 
 /**
  * This class contains custom validation rules. 
- *
+ * 
  * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#validation
  */
 class JclDslValidator extends AbstractJclDslValidator {
-	
-	@Check
-	def noDanglingNavigation(ExtendedCall call) {	    
+
+    @Check
+    def noDanglingNavigation(ExtendedCall call) {
         if (call.right === null) {
             // no action in the call, so the last feature must be an operation call
             val features = call.reference.features
-            val lastFeature = features.get(features.size-1) as Feature
-            if (lastFeature.call === null) {
-                error("Dangling navigation", JcldslPackage.Literals.EXTENDED_CALL__REFERENCE);
+            if (!features.empty) {
+                val lastFeature = features.get(features.size - 1) as Feature
+                if (lastFeature.call === null) {
+                    error("Dangling navigation", JcldslPackage.Literals.EXTENDED_CALL__REFERENCE);
+                }
             }
         }
-	}
-	
+    }
+
 }
