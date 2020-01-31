@@ -82,7 +82,7 @@ CreateStatement returns JclAssignable:
     ')';
     
 MultiCreate returns JclAssignable:
-    {MultiCreate} 'new' type=QualifiedName '[]' '{' creates+=JclAssignable (',' creates += JclAssignable)* '}'
+    {MultiCreate} 'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
 ;
 
 JclExpression returns JclAssignable:

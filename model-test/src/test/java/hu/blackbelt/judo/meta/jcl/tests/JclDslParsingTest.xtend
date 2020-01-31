@@ -102,6 +102,8 @@ class JclDslParsingTest {
     def void createStatementMultiContainment() {
         val createInCreate = "var Person p := new Person (other := new Other[] { new Other( name := 'Other1' ), new Other( name := 'Other2', age := (2+2) ) })".parseStatement
         createInCreate.noErrors
+        var simpleMultiCreate = "var Person[] ps := new Person[] { }".parseStatement
+        simpleMultiCreate.noErrors
     }
 
     @Test
@@ -122,7 +124,6 @@ class JclDslParsingTest {
     @Test
     def void unsetStatement() {
         var statement = "unset product.category".parseStatement
-        print(statement)       
     }
     
 
