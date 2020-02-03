@@ -1,13 +1,16 @@
 package hu.blackbelt.judo.meta.jcl.tests
 
 import com.google.inject.Inject
+import hu.blackbelt.judo.meta.jcl.generator.JclDslGenerator
 import hu.blackbelt.judo.meta.jcl.jcldsl.Block
 import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration
 import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall
-import hu.blackbelt.judo.meta.jcl.jcldsl.Feature
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature
 import hu.blackbelt.judo.meta.jcl.jcldsl.Statement
+import hu.blackbelt.judo.meta.jql.jqldsl.DateLiteral
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression
 import hu.blackbelt.judo.meta.jql.jqldsl.StringLiteral
 import java.util.List
@@ -23,9 +26,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.^extension.ExtendWith
 
 import static extension org.junit.jupiter.api.Assertions.*
-import hu.blackbelt.judo.meta.jcl.generator.JclDslGenerator
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature
-import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression
+import hu.blackbelt.judo.meta.jql.jqldsl.TimeStampLiteral
 
 @ExtendWith(InjectionExtension)
 @InjectWith(JclDslInjectorProvider)
@@ -74,6 +75,17 @@ class JclDslParsingTest {
         val memberAssign = "person.sibling.name := 'John Doe'".parseStatement as ExtendedCall
         "person".assertEquals(memberAssign.reference.base.name)
         "John Doe".assertEquals(((memberAssign.right as JclExpression).expression as StringLiteral).value)
+    }
+    
+    @Test
+    def void assignTemporal(){ 
+        val assignDate = "var Date date := `2019-08-08`".parseStatement as Declaration
+        assignDate.noErrors
+        "2019-08-08".assertEquals(((assignDate.right as JclExpression).expression as DateLiteral).value)
+        
+        val assignTimestamp = "var Timestamp date := `2019-08-08T12:31:41+01:22`".parseStatement as Declaration
+        assignTimestamp.noErrors
+        "2019-08-08T12:31:41+01:22".assertEquals(((assignTimestamp.right as JclExpression).expression as TimeStampLiteral).value)
     }
 
     @Test

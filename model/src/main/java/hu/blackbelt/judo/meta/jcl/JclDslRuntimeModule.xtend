@@ -3,9 +3,15 @@
  */
 package hu.blackbelt.judo.meta.jcl
 
+import org.eclipse.xtext.conversion.IValueConverterService
+import hu.blackbelt.judo.meta.jql.runtime.JqlTerminalConverters
 
 /**
  * Use this class to register components to be used at runtime / without the Equinox extension registry.
  */
 class JclDslRuntimeModule extends AbstractJclDslRuntimeModule {
+    
+    override Class<? extends IValueConverterService> bindIValueConverterService() {
+        return typeof(JqlTerminalConverters)
+    }
 }
