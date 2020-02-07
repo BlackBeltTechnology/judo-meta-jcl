@@ -118,10 +118,10 @@
 		<pax-exam-version>4.13.1</pax-exam-version>
 		<log4j.configuration>log4j.properties</log4j.configuration>
 
-		<judo-meta-jql-version>1.0.0.20200203_182845_6dd6283_1_0_beta1</judo-meta-jql-version>
+		<judo-meta-jql-version>1.0.0.20200207_115435_6a6ef4f_1_0_beta1</judo-meta-jql-version>
 		<judo-meta-jql-import-range>[1.0,1.1)</judo-meta-jql-import-range>
 
-        <judo-meta-psm-version>1.0.0.20200203_173502_6b392d1_1_0_beta1</judo-meta-psm-version>
+        <judo-meta-psm-version>1.0.0.20200206_141403_c15a2bf_1_0_beta1</judo-meta-psm-version>
         <judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
 	</properties>
