@@ -121,7 +121,7 @@
 		<judo-meta-jql-version>1.0.0.20200207_115435_6a6ef4f_1_0_beta1</judo-meta-jql-version>
 		<judo-meta-jql-import-range>[1.0,1.1)</judo-meta-jql-import-range>
 
-        <judo-meta-psm-version>1.0.0.20200206_141403_c15a2bf_1_0_beta1</judo-meta-psm-version>
+        <judo-meta-psm-version>1.0.0.20200214_131022_4bc065e_1_0_beta1</judo-meta-psm-version>
         <judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
 	</properties>
