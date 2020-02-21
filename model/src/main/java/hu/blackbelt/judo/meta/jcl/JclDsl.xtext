@@ -62,7 +62,7 @@ WhileStatement:
     'while' '(' expression=JclExpression ')' statement=Statement;
 
 ReturnStatement:
-    {ReturnStatement} 'return' (=> expression=JclExpression)?;
+    {ReturnStatement} 'return' (=> expression=JclAssignable)?;
    
 UnsetStatement:
     {UnsetStatement} 'unset' (=> expression=NavigationExpression)

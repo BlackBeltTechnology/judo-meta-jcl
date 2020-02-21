@@ -27,6 +27,8 @@ import org.junit.jupiter.api.^extension.ExtendWith
 
 import static extension org.junit.jupiter.api.Assertions.*
 import hu.blackbelt.judo.meta.jql.jqldsl.TimeStampLiteral
+import hu.blackbelt.judo.meta.jcl.jcldsl.ReturnStatement
+import hu.blackbelt.judo.meta.jcl.jcldsl.MultiCreate
 
 @ExtendWith(InjectionExtension)
 @InjectWith(JclDslInjectorProvider)
@@ -250,6 +252,31 @@ class JclDslParsingTest {
             		!count()
         '''.parseStatement
         filter.noErrors
+    }
+    
+    @Test
+    def void returnVar() {
+        val result = '''
+            var integer a := 0
+            return a
+        '''.parseStatement
+        result.noErrors
+    }
+
+    @Test
+    def void returnNew() {
+        val result = '''
+            return new demo::Person(name := 'John', nickName := 'Johnny')
+        '''.parseStatement as ReturnStatement
+        result.noErrors
+        assertTrue(result.expression instanceof CreateStatement)
+
+        val multi = '''
+            return new demo::Person[] { new demo::Person(name := 'John', nickName := 'Johnny') }
+        '''.parseStatement as ReturnStatement
+        result.noErrors
+        assertTrue(multi.expression instanceof MultiCreate)
+
     }
     
 
