@@ -39,13 +39,13 @@ Statement:
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
     reference=NavigationExpression
-    (operator=(':=' | '+=' | '-=') right=JclAssignable)? ';'?;
+    (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?;
 
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' type=QualifiedName multi?=OpArray? name=ValidId (':=' right=JclAssignable)? ';'?;
+    'var' type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ';'?;
 
 OpArray:
     '[]';
@@ -93,4 +93,4 @@ JclAssignable:
     JclExpression | CreateStatement | MultiCreate
 ;    
 CreateParameter:
-    name=ValidId ':=' right=JclAssignable;
+    name=ValidId '=' right=JclAssignable;

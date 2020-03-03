@@ -62,45 +62,45 @@ class JclDslParsingTest {
 
     @Test
     def void assignment() {
-        val assignDeclaration = "var integer max := 2 * 2".parseStatement as Declaration
+        val assignDeclaration = "var integer max = 2 * 2".parseStatement as Declaration
         assignDeclaration.noErrors        
-        val simpleAssign = "max := 20".parseStatement
+        val simpleAssign = "max = 20".parseStatement
         simpleAssign.noErrors
-        val reAssign = "min := max".parseStatement as ExtendedCall
+        val reAssign = "min = max".parseStatement as ExtendedCall
         reAssign.noErrors
         val multi = '''
-            var model::entities::Product[] products := model::entities::Product
+            var model::entities::Product[] products = model::entities::Product
         '''.parseStatement as Declaration
         multi.name.assertEquals("products")
         multi.multi.assertTrue
         "Product".assertEquals(((multi.right as JclExpression).expression as NavigationExpression).base.name)
-        val memberAssign = "person.sibling.name := 'John Doe'".parseStatement as ExtendedCall
+        val memberAssign = "person.sibling.name = 'John Doe'".parseStatement as ExtendedCall
         "person".assertEquals(memberAssign.reference.base.name)
         "John Doe".assertEquals(((memberAssign.right as JclExpression).expression as StringLiteral).value)
     }
     
     @Test
     def void assignTemporal(){ 
-        val assignDate = "var Date date := `2019-08-08`".parseStatement as Declaration
+        val assignDate = "var Date date = `2019-08-08`".parseStatement as Declaration
         assignDate.noErrors
         "2019-08-08".assertEquals(((assignDate.right as JclExpression).expression as DateLiteral).value)
         
-        val assignTimestamp = "var Timestamp date := `2019-08-08T12:31:41+01:22`".parseStatement as Declaration
+        val assignTimestamp = "var Timestamp date = `2019-08-08T12:31:41+01:22`".parseStatement as Declaration
         assignTimestamp.noErrors
         "2019-08-08T12:31:41+01:22".assertEquals(((assignTimestamp.right as JclExpression).expression as TimeStampLiteral).value)
     }
 
     @Test
     def void assignOperation() {
-        var op = "var boolean x := valami.operation(new Other(2)).a < 4".parseStatement
+        var op = "var boolean x = valami.operation(new Other(2)).a < 4".parseStatement
         op.noErrors
     }
 
     @Test
     def void createStatement() {
-        val standaloneCreate = "new demo::services::CommentInfo(text := 'commentTextValue')".parseStatement as CreateStatement
+        val standaloneCreate = "new demo::services::CommentInfo(text = 'commentTextValue')".parseStatement as CreateStatement
         standaloneCreate.noErrors
-        val declarationCreate = "var Person person := new Person ( name := 'John Doe', age := '20' )".
+        val declarationCreate = "var Person person = new Person ( name = 'John Doe', age = '20' )".
             parseStatement as Declaration
         declarationCreate.noErrors
         "person".assertEquals(declarationCreate.name)
@@ -108,15 +108,15 @@ class JclDslParsingTest {
         "Person".assertEquals(createStatement.type.name)
         2.assertEquals(createStatement.assignments.size)
         assertNull(createStatement.value)
-        val createInCreate = "var Person p := new Person (other := new Other())".parseStatement
+        val createInCreate = "var Person p = new Person (other = new Other())".parseStatement
         createInCreate.noErrors
     }
     
     @Test
     def void createStatementMultiContainment() {
-        val createInCreate = "var Person p := new Person (other := new Other[] { new Other( name := 'Other1' ), new Other( name := 'Other2', age := (2+2) ) })".parseStatement
+        val createInCreate = "var Person p = new Person (other = new Other[] { new Other( name = 'Other1' ), new Other( name = 'Other2', age = (2+2) ) })".parseStatement
         createInCreate.noErrors
-        var simpleMultiCreate = "var Person[] ps := new Person[] { }".parseStatement
+        var simpleMultiCreate = "var Person[] ps = new Person[] { }".parseStatement
         simpleMultiCreate.noErrors
     }
 
@@ -150,14 +150,14 @@ class JclDslParsingTest {
         1.assertEquals(block.action.statements.size)
         var action = '''
             { "My first block" | 
-            	var integer max := 10
-            	var model::types::integer min := 10 * max
+            	var integer max = 10
+            	var model::types::integer min = 10 * max
             	
             	{ "My second block" | }
             	
             	{ 
-            		max := 20
-            		min := max
+            		max = 20
+            		min = max
             	}
             }
         '''.parse
@@ -182,24 +182,24 @@ class JclDslParsingTest {
 
     @Test
     def void ifStatement() {
-        val simpleIf = "if (a < 2) a := a + 1".parseStatement
+        val simpleIf = "if (a < 2) a = a + 1".parseStatement
         simpleIf.noErrors
-        val simpleIfElse = "if (a < 2) a := a + 1 else if (a = 1) a := 2 else a := 3 ".parseStatement
+        val simpleIfElse = "if (a < 2) a = a + 1 else if (a == 1) a = 2 else a = 3 ".parseStatement
         simpleIfElse.noErrors
-        val blockIf = "if (b) { c := true }".parseStatement
+        val blockIf = "if (b) { c = true }".parseStatement
         blockIf.noErrors
         val simpleElse = '''
             if (a < 2) {
-            	a := a+1
-            	b := b-1
-            } else b := b+1
+            	a = a+1
+            	b = b-1
+            } else b = b+1
         '''.parseStatement
         simpleElse.noErrors
     }
 
     @Test
     def void forStatement() {
-        var simpleFor = "for (ref in references) ref.attr := 'value'".parseStatement
+        var simpleFor = "for (ref in references) ref.attr = 'value'".parseStatement
         simpleFor.noErrors
     }
 
@@ -215,7 +215,7 @@ class JclDslParsingTest {
         createParam.noErrors
         val twoParam = "anObject.operation(1)".parseStatement as ExtendedCall
         twoParam.noErrors
-        val mixedParam = "anObject.operation(x < 2).op(new Person(name := 'John Doe', other := new Other()))".
+        val mixedParam = "anObject.operation(x < 2).op(new Person(name = 'John Doe', other = new Other()))".
             parseStatement as ExtendedCall
         mixedParam.noErrors
         val chainedCall = "onObject.operation().stuff.op2()".parseStatement as ExtendedCall
@@ -231,11 +231,11 @@ class JclDslParsingTest {
         simpleCall.noErrors
         val chainedCall = "operation().valami()".parseStatement as Statement
         chainedCall.noErrors
-        val assignment = "a := operation()".parseStatement as Statement
+        val assignment = "a = operation()".parseStatement as Statement
         assignment.noErrors
-        val operationLeft = "a() := operation()".parseStatement as Statement
+        val operationLeft = "a() = operation()".parseStatement as Statement
         operationLeft.noErrors
-        val operationLeftStatic = "demo::a(new Person('John')) := demo::operation(20)".parseStatement as Statement
+        val operationLeftStatic = "demo::a(new Person('John')) = demo::operation(20)".parseStatement as Statement
         operationLeftStatic.noErrors
         val dangling = "operation().something".parseStatement as Statement
         dangling.validate.empty.assertFalse
@@ -244,11 +244,11 @@ class JclDslParsingTest {
     @Test
     def void lambdaCall() {
         val filter = '''
-            var integer a := 
+            var integer a = 
             	self.Product
             		!filter(
             			p | p.a < 
-            				p.operation().op2(new pack::B(q := 1)).attr)
+            				p.operation().op2(new pack::B(q = 1)).attr)
             		!count()
         '''.parseStatement
         filter.noErrors
@@ -257,7 +257,7 @@ class JclDslParsingTest {
     @Test
     def void returnVar() {
         val result = '''
-            var integer a := 0
+            var integer a = 0
             return a
         '''.parseStatement
         result.noErrors
@@ -266,13 +266,13 @@ class JclDslParsingTest {
     @Test
     def void returnNew() {
         val result = '''
-            return new demo::Person(name := 'John', nickName := 'Johnny')
+            return new demo::Person(name = 'John', nickName = 'Johnny')
         '''.parseStatement as ReturnStatement
         result.noErrors
         assertTrue(result.expression instanceof CreateStatement)
 
         val multi = '''
-            return new demo::Person[] { new demo::Person(name := 'John', nickName := 'Johnny') }
+            return new demo::Person[] { new demo::Person(name = 'John', nickName = 'Johnny') }
         '''.parseStatement as ReturnStatement
         result.noErrors
         assertTrue(multi.expression instanceof MultiCreate)
