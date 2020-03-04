@@ -79,7 +79,7 @@ public class JclModelLoadITest {
 
 	@Test
     public void testCreateModel() throws IOException, JclDslValidationException {
-        String jclString = "var integer i := 2 * 2";
+        String jclString = "var integer i = 2 * 2";
         URI uri = URI.createURI("urn:" + UUID.randomUUID());
         Injector injector = new JclDslStandaloneSetupGenerated().createInjectorAndDoEMFRegistration();
         Resource.Factory.Registry.INSTANCE.getContentTypeToFactoryMap().put("jcl",
