@@ -12,15 +12,11 @@ Feature returns JclFeature:
 
 @Override
 NavigationExpression returns JclNavigationExpression:
-    base=QualifiedName baseCall=NavigationBaseCall? (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
+    base=QualifiedName (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
     features+=Feature)*;
 
 OperationCall:
     name=ID '(' param=CallParameter? ')' (-> '!' functions+=FunctionCall)*;
-
-NavigationBaseCall:
-    {UnqualifiedCall} '(' param=CallParameter? ')'
-;
 
 Statement:
     Declaration
