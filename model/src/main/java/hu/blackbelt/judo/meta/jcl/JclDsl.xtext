@@ -7,16 +7,17 @@ JclAction returns JclAction:
 
 @Override
 Feature returns JclFeature:
-    {Feature} name=ID (-> '!' functions+=FunctionCall)*
-    | call=OperationCall;
+    ('.' | '->' | '=>') name=ID
+    | '.' call=OperationCall
+;
 
 @Override
-NavigationExpression returns JclNavigationExpression:
-    base=QualifiedName (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
-    features+=Feature)*;
+NavigationExpression:
+    {JclNavigationExpression} base=QualifiedName features += Feature*
+    ;
 
 OperationCall:
-    name=ID '(' param=CallParameter? ')' (-> '!' functions+=FunctionCall)*;
+    name=ID '(' param=CallParameter? ')';
 
 Statement:
     Declaration
@@ -41,7 +42,7 @@ Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ';'?;
+    'var' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ';'?;
 
 OpArray:
     '[]';
@@ -71,14 +72,14 @@ CallParameter:
     {CallParameter} param = JclAssignable;
 
 CreateStatement returns JclAssignable:
-    {CreateStatement} => 'new' type=QualifiedName
+    {CreateStatement} => ((immutable ?= 'immutable') | 'mutable')? 'new' type=QualifiedName
     '('
     => (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
     ')';
     
 MultiCreate returns JclAssignable:
-    {MultiCreate} 'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
+    {MultiCreate} ((immutable ?= 'immutable') | 'mutable')? 'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
 ;
 
 JclExpression returns JclAssignable:
@@ -86,7 +87,7 @@ JclExpression returns JclAssignable:
 ;
 
 JclAssignable:
-    JclExpression | CreateStatement | MultiCreate
+    (JclExpression | CreateStatement | MultiCreate)
 ;    
 CreateParameter:
     name=ValidId '=' right=JclAssignable;

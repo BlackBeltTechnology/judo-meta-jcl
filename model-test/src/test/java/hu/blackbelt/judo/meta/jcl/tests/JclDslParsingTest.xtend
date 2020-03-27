@@ -227,17 +227,17 @@ class JclDslParsingTest {
 
     @Test
     def void unqualifiedCall() {
-        val simpleCall = "operation()".parseStatement as Statement
+        val simpleCall = "this.operation()".parseStatement as Statement
         simpleCall.noErrors
-        val chainedCall = "operation().valami()".parseStatement as Statement
+        val chainedCall = "this.operation().valami()".parseStatement as Statement
         chainedCall.noErrors
-        val assignment = "a = operation()".parseStatement as Statement
+        val assignment = "a = this.operation()".parseStatement as Statement
         assignment.noErrors
-        val operationLeft = "a() = operation()".parseStatement as Statement
+        val operationLeft = "this.a() = this.operation()".parseStatement as Statement
         operationLeft.noErrors
-        val operationLeftStatic = "demo::a(new Person('John')) = demo::operation(20)".parseStatement as Statement
+        val operationLeftStatic = "demo.a(new Person('John')) = demo.operation(20)".parseStatement as Statement
         operationLeftStatic.noErrors
-        val dangling = "operation().something".parseStatement as Statement
+        val dangling = "this.operation().something".parseStatement as Statement
         dangling.validate.empty.assertFalse
     }
 
@@ -279,6 +279,15 @@ class JclDslParsingTest {
 
     }
     
+    @Test
+    def void immutable() {
+        var s1 = 'var immutable entities::Student s = immutable new Student()'.parseStatement
+        s1.noErrors
+        var s2 = 'var entities::Student s = course.student'.parseStatement
+        s2.noErrors
+        var s3 = 'var entities::Student s = (course).student'.parseStatement
+        s3.noErrors
+    }
 
     def Statement parseStatement(CharSequence s) {
         s.parse.statements.get(0)
