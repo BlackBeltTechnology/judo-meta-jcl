@@ -7,17 +7,15 @@ JclAction returns JclAction:
 
 @Override
 Feature returns JclFeature:
-    ('.' | '->' | '=>') name=ID
-    | '.' call=OperationCall
+    ('.' | '->' | '=>') name=ID (=> call ?='(' param=CallParameter? ')')?
 ;
 
-@Override
-NavigationExpression:
-    {JclNavigationExpression} base=QualifiedName features += Feature*
-    ;
+CallParameter:
+    {CallParameter} param = JclAssignable;
 
-OperationCall:
-    name=ID '(' param=CallParameter? ')';
+@Override
+OpUnary:
+    'not' | "-" | 'mutable' | 'immutable';
 
 Statement:
     Declaration
@@ -35,9 +33,8 @@ Statement:
  * (The cause is that the parser greedily parses reference.operation() as a NavigationExpression, 
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
-    reference=NavigationExpression
-    (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?;
-
+{ExtendedCall} reference=NavigationExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?
+;
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
@@ -68,9 +65,6 @@ UnsetStatement:
 DeleteStatement:
     'delete' right=NavigationExpression ';'?;
 
-CallParameter:
-    {CallParameter} param = JclAssignable;
-
 CreateStatement returns JclAssignable:
     {CreateStatement} => ((immutable ?= 'immutable') | 'mutable')? 'new' type=QualifiedName
     '('
@@ -79,7 +73,7 @@ CreateStatement returns JclAssignable:
     ')';
     
 MultiCreate returns JclAssignable:
-    {MultiCreate} ((immutable ?= 'immutable') | 'mutable')? 'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
+    {MultiCreate}  'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
 ;
 
 JclExpression returns JclAssignable:
