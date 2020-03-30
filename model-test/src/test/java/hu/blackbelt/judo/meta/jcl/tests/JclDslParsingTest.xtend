@@ -281,12 +281,29 @@ class JclDslParsingTest {
     
     @Test
     def void immutable() {
-        var s1 = 'var immutable entities::Student s = immutable new Student()'.parseStatement
+        var s1 = 'var immutable entities::Student s = new immutable Student()'.parseStatement
         s1.noErrors
         var s2 = 'var entities::Student s = course.student'.parseStatement
         s2.noErrors
         var s3 = 'var immutable entities::Student s = immutable (mutable course).student'.parseStatement
         s3.noErrors
+        var s4 = "(course).name = 'courseName'".parse
+        s4.noErrors
+        var s5 = '''
+         var northwind::services::ProductInfo product = new northwind::services::ProductInfo()
+         var immutable northwind::services::ProductInfo p = (immutable product)
+         var immutable northwind::services::CategoryInfo c = immutable (mutable p).category
+         (mutable course).name = 'courseName'
+        '''.parse
+        s5.noErrors
+        var s6 = '''
+         for (p in (immutable products)) { } 
+        '''.parse
+        s6.noErrors
+        var s7 = '''
+         (mutable products.categories) += cat 
+        '''.parse
+        s7.noErrors        
     }
 
     def Statement parseStatement(CharSequence s) {

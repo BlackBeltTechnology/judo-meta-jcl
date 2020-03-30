@@ -1,4 +1,5 @@
 grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
+// Hidden tokens could be handled better, we should not allow more than one statements on one line
 
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
@@ -7,10 +8,14 @@ JclAction returns JclAction:
 
 @Override
 Feature returns JclFeature:
-    ('.' | '->' | '=>') name=ID (=> call ?='(' param=CallParameter? ')')?
+    ('.' | '->' | '=>') FeatureHead
 ;
 
-CallParameter:
+FeatureHead returns JclFeature hidden() :  
+    name=ID (=> call?='(' param=CallParameter? ')')? (WS | ML_COMMENT | SL_COMMENT)*
+;
+
+CallParameter hidden(WS, ML_COMMENT, SL_COMMENT):
     {CallParameter} param = JclAssignable;
 
 @Override
