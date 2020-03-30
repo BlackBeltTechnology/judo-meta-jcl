@@ -66,14 +66,14 @@ DeleteStatement:
     'delete' right=NavigationExpression ';'?;
 
 CreateStatement returns JclAssignable:
-    {CreateStatement} => ((immutable ?= 'immutable') | 'mutable')? 'new' type=QualifiedName
+    {CreateStatement} => 'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName
     '('
     => (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
     ')';
     
 MultiCreate returns JclAssignable:
-    {MultiCreate}  'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
+    {MultiCreate}  'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
 ;
 
 JclExpression returns JclAssignable:
