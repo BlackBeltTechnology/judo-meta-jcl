@@ -9,10 +9,13 @@ import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature
+import hu.blackbelt.judo.meta.jcl.jcldsl.MultiCreate
+import hu.blackbelt.judo.meta.jcl.jcldsl.ReturnStatement
 import hu.blackbelt.judo.meta.jcl.jcldsl.Statement
 import hu.blackbelt.judo.meta.jql.jqldsl.DateLiteral
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression
 import hu.blackbelt.judo.meta.jql.jqldsl.StringLiteral
+import hu.blackbelt.judo.meta.jql.jqldsl.TimeStampLiteral
 import java.util.List
 import org.eclipse.emf.ecore.EObject
 import org.eclipse.xtext.resource.XtextResource
@@ -26,9 +29,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.^extension.ExtendWith
 
 import static extension org.junit.jupiter.api.Assertions.*
-import hu.blackbelt.judo.meta.jql.jqldsl.TimeStampLiteral
-import hu.blackbelt.judo.meta.jcl.jcldsl.ReturnStatement
-import hu.blackbelt.judo.meta.jcl.jcldsl.MultiCreate
 
 @ExtendWith(InjectionExtension)
 @InjectWith(JclDslInjectorProvider)
@@ -73,9 +73,9 @@ class JclDslParsingTest {
         '''.parseStatement as Declaration
         multi.name.assertEquals("products")
         multi.multi.assertTrue
-        "Product".assertEquals(((multi.right as JclExpression).expression as NavigationExpression).base.name)
+        "Product".assertEquals(((multi.right as JclExpression).expression as NavigationExpression).QName.name)
         val memberAssign = "person.sibling.name = 'John Doe'".parseStatement as ExtendedCall
-        "person".assertEquals(memberAssign.reference.base.name)
+//        "person".assertEquals(memberAssign.reference.base.name)
         "John Doe".assertEquals(((memberAssign.right as JclExpression).expression as StringLiteral).value)
     }
     
@@ -123,9 +123,9 @@ class JclDslParsingTest {
     @Test
     def void removeStatement() {
         val simpleAdd = "person.children -= child".parseStatement as ExtendedCall
-        "person".assertEquals(simpleAdd.reference.base.name)
-        "children".assertEquals(simpleAdd.reference.features.get(0).name)
-        "child".assertEquals(((simpleAdd.right as JclExpression).expression as NavigationExpression).base.name)
+        "person".assertEquals((simpleAdd.reference as NavigationExpression).QName.name)
+        "children".assertEquals((simpleAdd.reference as NavigationExpression).features.get(0).name)
+        "child".assertEquals(((simpleAdd.right as JclExpression).expression as NavigationExpression).QName.name)
     }
     
     @Test
@@ -207,8 +207,8 @@ class JclDslParsingTest {
     def void qualifiedCallStatement() {
         val simpleCall = "onObject.operation()".parseStatement as ExtendedCall
         simpleCall.noErrors
-        var feature = simpleCall.reference.features.get(0) as JclFeature
-        "operation".assertEquals(feature.call.name)
+        var feature = (simpleCall.reference as NavigationExpression).features.get(0) as JclFeature
+        "operation".assertEquals(feature.name)
         val singleParam = "anObject.operation(20)".parseStatement as ExtendedCall
         singleParam.noErrors
         val createParam = "anObject.operation(new IntegerWrapper(20))".parseStatement as ExtendedCall
@@ -227,17 +227,17 @@ class JclDslParsingTest {
 
     @Test
     def void unqualifiedCall() {
-        val simpleCall = "operation()".parseStatement as Statement
+        val simpleCall = "this.operation()".parseStatement as Statement
         simpleCall.noErrors
-        val chainedCall = "operation().valami()".parseStatement as Statement
+        val chainedCall = "this.operation().valami()".parseStatement as Statement
         chainedCall.noErrors
-        val assignment = "a = operation()".parseStatement as Statement
+        val assignment = "a = this.operation()".parseStatement as Statement
         assignment.noErrors
-        val operationLeft = "a() = operation()".parseStatement as Statement
+        val operationLeft = "this.a() = this.operation()".parseStatement as Statement
         operationLeft.noErrors
-        val operationLeftStatic = "demo::a(new Person('John')) = demo::operation(20)".parseStatement as Statement
+        val operationLeftStatic = "demo.a(new Person('John')) = demo.operation(20)".parseStatement as Statement
         operationLeftStatic.noErrors
-        val dangling = "operation().something".parseStatement as Statement
+        val dangling = "this.operation().something".parseStatement as Statement
         dangling.validate.empty.assertFalse
     }
 
@@ -279,6 +279,32 @@ class JclDslParsingTest {
 
     }
     
+    @Test
+    def void immutable() {
+        var s1 = 'var immutable entities::Student s = new immutable Student()'.parseStatement
+        s1.noErrors
+        var s2 = 'var entities::Student s = course.student'.parseStatement
+        s2.noErrors
+        var s3 = 'var immutable entities::Student s = immutable (mutable course).student'.parseStatement
+        s3.noErrors
+        var s4 = "(course).name = 'courseName'".parse
+        s4.noErrors
+        var s5 = '''
+         var northwind::services::ProductInfo product = new northwind::services::ProductInfo()
+         var immutable northwind::services::ProductInfo p = (immutable product)
+         var immutable northwind::services::CategoryInfo c = immutable (mutable p).category
+         (mutable course).name = 'courseName'
+        '''.parse
+        s5.noErrors
+        var s6 = '''
+         for (p in (immutable products)) { } 
+        '''.parse
+        s6.noErrors
+        var s7 = '''
+         (mutable products.categories) += cat 
+        '''.parse
+        s7.noErrors        
+    }
 
     def Statement parseStatement(CharSequence s) {
         s.parse.statements.get(0)

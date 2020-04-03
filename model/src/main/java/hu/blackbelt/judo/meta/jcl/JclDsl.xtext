@@ -1,4 +1,5 @@
 grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
+// Hidden tokens could be handled better, we should not allow more than one statements on one line
 
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
@@ -7,16 +8,19 @@ JclAction returns JclAction:
 
 @Override
 Feature returns JclFeature:
-    {Feature} name=ID (-> '!' functions+=FunctionCall)*
-    | call=OperationCall;
+    ('.' | '->' | '=>') FeatureHead
+;
+
+FeatureHead returns JclFeature hidden() :  
+    name=ID (=> call?='(' param=CallParameter? ')')? (WS | ML_COMMENT | SL_COMMENT)*
+;
+
+CallParameter hidden(WS, ML_COMMENT, SL_COMMENT):
+    {CallParameter} param = JclAssignable;
 
 @Override
-NavigationExpression returns JclNavigationExpression:
-    base=QualifiedName (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
-    features+=Feature)*;
-
-OperationCall:
-    name=ID '(' param=CallParameter? ')' (-> '!' functions+=FunctionCall)*;
+OpUnary:
+    'not' | "-" | 'mutable' | 'immutable';
 
 Statement:
     Declaration
@@ -34,14 +38,13 @@ Statement:
  * (The cause is that the parser greedily parses reference.operation() as a NavigationExpression, 
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
-    reference=NavigationExpression
-    (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?;
-
+{ExtendedCall} reference=NavigationExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?
+;
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ';'?;
+    'var' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ';'?;
 
 OpArray:
     '[]';
@@ -67,18 +70,15 @@ UnsetStatement:
 DeleteStatement:
     'delete' right=NavigationExpression ';'?;
 
-CallParameter:
-    {CallParameter} param = JclAssignable;
-
 CreateStatement returns JclAssignable:
-    {CreateStatement} => 'new' type=QualifiedName
+    {CreateStatement} => 'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName
     '('
     => (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
     ')';
     
 MultiCreate returns JclAssignable:
-    {MultiCreate} 'new' type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
+    {MultiCreate}  'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
 ;
 
 JclExpression returns JclAssignable:
@@ -86,7 +86,7 @@ JclExpression returns JclAssignable:
 ;
 
 JclAssignable:
-    JclExpression | CreateStatement | MultiCreate
+    (JclExpression | CreateStatement | MultiCreate)
 ;    
 CreateParameter:
     name=ValidId '=' right=JclAssignable;
