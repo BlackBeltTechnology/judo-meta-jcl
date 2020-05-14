@@ -36,9 +36,6 @@ class JclDslParsingTest {
     @Inject
     ParseHelper<JclAction> parseHelper
     
-    @Inject
-    JclDslGenerator generator
-    
     @Test
     def void comment() {
         '''
@@ -131,8 +128,7 @@ class JclDslParsingTest {
     @Test
     def void deleteStatement() {
         val simpleDelete = "delete person".parseStatement
-        val qualifiedDelete = "model::entities::Product".parseStatement
-        
+        val qualifiedDelete = "delete model::entities::Product".parseStatement
     }
     
     @Test

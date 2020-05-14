@@ -1,5 +1,11 @@
 grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
-// Hidden tokens could be handled better, we should not allow more than one statements on one line
+/*
+ * Hidden tokens could be handled better, we should not allow more than one statements on one line.
+ * As ';' is optional for separating statements, parenthesizing can become ambiguous. E.g.
+ * var E e = self.a(self.b()) can be interpreted as:
+ * var E = self.a; (self.b());
+ * So to make it work, currently the FeatureHead rule will not allow whitespace when calling an operation.
+ */
 
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
