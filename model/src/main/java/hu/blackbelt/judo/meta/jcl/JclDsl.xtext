@@ -18,7 +18,11 @@ Feature returns JclFeature:
 ;
 
 FeatureHead returns JclFeature hidden() :  
-    name=ID (=> call?='(' param=CallParameter? ')')? (WS | ML_COMMENT | SL_COMMENT)*
+    name=FeatureHeadName (=> call?='(' param=CallParameter? ')')? (WS | ML_COMMENT | SL_COMMENT)*
+;
+
+FeatureHeadName:
+    ID
 ;
 
 CallParameter hidden(WS, ML_COMMENT, SL_COMMENT):
