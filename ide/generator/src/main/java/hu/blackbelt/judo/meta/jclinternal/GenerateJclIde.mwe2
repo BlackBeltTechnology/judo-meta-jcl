@@ -3,7 +3,7 @@ module hu.blackbelt.judo.meta.jclinternal.GenerateJclIde
 import org.eclipse.xtext.xtext.generator.*
 import org.eclipse.xtext.xtext.generator.model.project.*
 
-var rootPath = ".."
+var rootPath = "../.."
 
 Workflow {
 	
