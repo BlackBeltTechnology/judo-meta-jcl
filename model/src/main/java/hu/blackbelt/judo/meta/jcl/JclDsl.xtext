@@ -45,10 +45,10 @@ Statement:
     | CreateStatement;
 
     /* This parser rule allows pure navigation expressions as statements, so that must be validated later. 
- * (The cause is that the parser greedily parses reference.operation() as a NavigationExpression, 
+ * (The cause is that the parser greedily parses reference.operation() as a FunctionedExpression, 
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
-{ExtendedCall} reference=NavigationExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?
+{ExtendedCall} reference=FunctionedExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?
 ;
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
@@ -65,7 +65,7 @@ IfStatement:
     (=> 'else' else=Statement)?;
 
 ForStatement:
-    'for' '(' variable=ValidId 'in' references=NavigationExpression ')' statement=Statement;
+    'for' '(' variable=ValidId 'in' references=FunctionedExpression ')' statement=Statement;
 
 WhileStatement:
     'while' '(' expression=JclExpression ')' statement=Statement;
@@ -74,11 +74,11 @@ ReturnStatement:
     {ReturnStatement} 'return' (=> expression=JclAssignable)?;
    
 UnsetStatement:
-    {UnsetStatement} 'unset' (=> expression=NavigationExpression)
+    {UnsetStatement} 'unset' (=> expression=FunctionedExpression)
 ;
 
 DeleteStatement:
-    'delete' right=NavigationExpression ';'?;
+    'delete' right=FunctionedExpression ';'?;
 
 CreateStatement returns JclAssignable:
     {CreateStatement} => 'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName
