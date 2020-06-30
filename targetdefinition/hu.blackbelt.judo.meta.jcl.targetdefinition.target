@@ -21,9 +21,9 @@
 		  <repository location="https://download.eclipse.org/epsilon/updates/1.5/"/>
 	  </location>
 	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.1.20200619_161236_570d40a_develop"/>
-  		  <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="1.0.1.20200619_161236_570d40a_develop"/>
-		  <unit id="hu.blackbelt.judo.meta.jql.ide.feature.feature.group" version="1.0.1.20200619_161236_570d40a_develop"/>
+		  <repository location="https://nexus.judo.technology/repository/p2/judo-meta-jql/1.0.1.20200630_013651_8437b63_develop"/>
+  		  <unit id="hu.blackbelt.judo.meta.jql.feature.feature.group" version="1.0.1.20200630_013651_8437b63_develop"/>
+		  <unit id="hu.blackbelt.judo.meta.jql.ide.feature.feature.group" version="1.0.1.20200630_013651_8437b63_develop"/>
 	  </location>
 	  	  <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
 		  <repository location="https://nexus.judo.technology/repository/p2/judo-genmodel-generator/1.0.0"/>
