@@ -33,28 +33,29 @@ OpUnary:
     'not' | "-" | 'mutable' | 'immutable';
 
 Statement:
-    Declaration
+    ((Declaration
     | ExtendedCall
+    | ReturnStatement
+    | UnsetStatement
+    | DeleteStatement
+    | CreateStatement) ';'?)
     | Block
     | IfStatement
     | ForStatement
     | WhileStatement
-    | ReturnStatement
-    | UnsetStatement
-    | DeleteStatement
-    | CreateStatement;
+    ;
 
     /* This parser rule allows pure navigation expressions as statements, so that must be validated later. 
  * (The cause is that the parser greedily parses reference.operation() as a FunctionedExpression, 
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
-{ExtendedCall} reference=FunctionedExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? ';'?
+{ExtendedCall} reference=FunctionedExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? 
 ;
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ';'?;
+    'var' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ;
 
 OpArray:
     '[]';
@@ -71,21 +72,23 @@ WhileStatement:
     'while' '(' expression=JclExpression ')' statement=Statement;
 
 ReturnStatement:
-    {ReturnStatement} 'return' (=> expression=JclAssignable)?;
+    {ReturnStatement} 'return' (=> expression=JclAssignable)? 
+;
    
 UnsetStatement:
-    {UnsetStatement} 'unset' (=> expression=FunctionedExpression)
+    {UnsetStatement} 'unset' (=> expression=FunctionedExpression) 
 ;
 
 DeleteStatement:
-    'delete' right=FunctionedExpression ';'?;
+    'delete' right=FunctionedExpression ;
 
 CreateStatement returns JclAssignable:
     {CreateStatement} => 'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName
     '('
     => (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
-    ')';
+    ')' 
+;
     
 MultiCreate returns JclAssignable:
     {MultiCreate}  'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'

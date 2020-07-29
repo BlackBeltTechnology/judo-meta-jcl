@@ -252,9 +252,14 @@ class JclDslParsingTest {
     
     @Test
     def void returnVar() {
-        val result = '''
+        var result = '''
             var integer a = 0
             return a
+        '''.parseStatement
+        result.noErrors
+        result = '''
+            var integer a = 0;
+            return a;
         '''.parseStatement
         result.noErrors
     }
@@ -268,7 +273,7 @@ class JclDslParsingTest {
         assertTrue(result.expression instanceof CreateStatement)
 
         val multi = '''
-            return new demo::Person[] { new demo::Person(name = 'John', nickName = 'Johnny') }
+            return new demo::Person[] { new demo::Person(name = 'John', nickName = 'Johnny') };
         '''.parseStatement as ReturnStatement
         result.noErrors
         assertTrue(multi.expression instanceof MultiCreate)
