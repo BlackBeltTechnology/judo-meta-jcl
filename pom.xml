@@ -77,7 +77,7 @@
     <eclipse-p2-base>https://download.eclipse.org/releases/2019-03
     </eclipse-p2-base>
 
-    <emf-genmodel-generator-version>1.0.0</emf-genmodel-generator-version>
+    <emf-genmodel-generator-version>1.0.1</emf-genmodel-generator-version>
     <judo-genmodel-generator-version>1.0.0</judo-genmodel-generator-version>
 
     <!-- Xtend / Xcore -->
@@ -115,10 +115,10 @@
     <pax-exam-version>4.13.3</pax-exam-version>
     <log4j.configuration>log4j.properties</log4j.configuration>
 
-    <judo-meta-jql-version>1.0.1.20200716_154230_8ac04e8_develop</judo-meta-jql-version>
+    <judo-meta-jql-version>1.0.1.20200730_120503_5dc3fb9_develop</judo-meta-jql-version>
     <judo-meta-jql-import-range>[1.0,1.1)</judo-meta-jql-import-range>
 
-    <judo-meta-psm-version>1.1.0.20200713_163329_7a60b11_develop</judo-meta-psm-version>
+    <judo-meta-psm-version>1.1.0.20200729_134732_6890b78_develop</judo-meta-psm-version>
     <judo-meta-psm-import-range>[1.0,1.1)</judo-meta-psm-import-range>
 
   </properties>
