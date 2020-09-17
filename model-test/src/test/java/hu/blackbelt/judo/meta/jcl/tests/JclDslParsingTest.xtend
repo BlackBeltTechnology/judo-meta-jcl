@@ -1,7 +1,6 @@
 package hu.blackbelt.judo.meta.jcl.tests
 
 import com.google.inject.Inject
-import hu.blackbelt.judo.meta.jcl.generator.JclDslGenerator
 import hu.blackbelt.judo.meta.jcl.jcldsl.Block
 import hu.blackbelt.judo.meta.jcl.jcldsl.CreateStatement
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration
@@ -305,6 +304,24 @@ class JclDslParsingTest {
          (mutable products.categories) += cat 
         '''.parse
         s7.noErrors        
+    }
+    
+    @Test
+    def void testSpawn() {
+    	var s1 = 'var entities::Student s = person as entities::Student'.parse
+    	s1.noErrors
+    	var s2 = 'var entities::Student s = mutable input as entities::Student'.parse
+    	s2.noErrors
+    	var s3 = 'var entities::Student \\as = mutable (input)'.parse
+    	s3.noErrors
+    	var s32 = 'var entities::Student s = mutable (input as entities::Student)'.parse
+    	s32.noErrors
+    	var s33 = 'var entities::Student s = (mutable input) as entities::Student'.parse
+    	s33.noErrors
+    	var s4 = 'var types::String name = (mutable input).studentName'.parse
+    	s4.noErrors
+		var s42 = 'var types::String name = (mutable input as entities::Student).studentName'.parse
+    	s42.noErrors
     }
 
     def Statement parseStatement(CharSequence s) {
