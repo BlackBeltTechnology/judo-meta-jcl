@@ -85,8 +85,8 @@ DeleteStatement:
 
 CreateStatement returns JclAssignable:
     {CreateStatement} => 'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName
-    '('
-    => (value=JclAssignable
+    '('    
+    (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
     ')' 
 ;
