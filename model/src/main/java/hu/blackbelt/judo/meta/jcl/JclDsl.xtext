@@ -56,7 +56,15 @@ Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName multi?=OpArray? name=ValidId ('=' right=JclAssignable)? ;
+    'var' ((immutable ?= 'immutable') | 'mutable')? type=DeclarationType multi?=OpArray? name=DeclarationName ('=' right=JclAssignable)? ;
+
+DeclarationType:
+	qName = QualifiedName
+;
+
+DeclarationName:
+	ValidId
+;
 
 OpArray:
     '[]';

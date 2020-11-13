@@ -50,7 +50,7 @@ class JclDslParsingTest {
     def void declaration() {
         val declaration = "var integer min".parseStatement as Declaration
         "min".assertEquals(declaration.name)
-        "integer".assertEquals(declaration.type.name)
+        "integer".assertEquals(declaration.type.QName.name)
         val multi = "var Product[] products".parseStatement as Declaration
         multi.multi.assertTrue
 
@@ -161,9 +161,9 @@ class JclDslParsingTest {
         var action1 = block1.action
         assertEquals(4, action1.statements.size())
         var declaration1 = action1.statements.get(0) as Declaration
-        assertEquals("integer", declaration1.type.name)
+        assertEquals("integer", declaration1.type.QName.name)
         var declaration2 = action1.statements.get(1) as Declaration
-        assertEquals(2, declaration2.type.namespaceElements.size)
+        assertEquals(2, declaration2.type.QName.namespaceElements.size)
         var block2 = action1.statements.get(2) as Block
         assertEquals("My second block", block2.title)
         block2.action.statements.empty.assertTrue
