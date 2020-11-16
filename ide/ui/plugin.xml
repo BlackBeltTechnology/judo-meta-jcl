@@ -249,62 +249,10 @@
 		<super type="org.eclipse.xtext.ui.check.expensive"/>
 		<persistent value="true"/>
 	</extension>
-	<extension point="org.eclipse.ui.preferencePages">
-		<page
-			category="hu.blackbelt.judo.meta.jcl.JclDsl"
-			class="hu.blackbelt.judo.meta.jcl.ui.JclDslExecutableExtensionFactory:org.eclipse.xtext.ui.validation.ValidatorPreferencePage"
-			id="hu.blackbelt.judo.meta.jcl.JclDsl.validator.preferencePage"
-			name="Errors/Warnings">
-			<keywordReference id="hu.blackbelt.judo.meta.jcl.ui.keyword_JclDsl"/>
-		</page>
-	</extension>
 	<extension point="org.eclipse.xtext.builder.participant">
 		<participant
 			class="hu.blackbelt.judo.meta.jcl.ui.JclDslExecutableExtensionFactory:org.eclipse.xtext.builder.IXtextBuilderParticipant"
 			fileExtensions="jcl"/>
-	</extension>
-	<extension point="org.eclipse.ui.preferencePages">
-		<page
-			category="hu.blackbelt.judo.meta.jcl.JclDsl"
-			class="hu.blackbelt.judo.meta.jcl.ui.JclDslExecutableExtensionFactory:org.eclipse.xtext.builder.preferences.BuilderPreferencePage"
-			id="hu.blackbelt.judo.meta.jcl.JclDsl.compiler.preferencePage"
-			name="Compiler">
-			<keywordReference id="hu.blackbelt.judo.meta.jcl.ui.keyword_JclDsl"/>
-		</page>
-	</extension>
-	<extension point="org.eclipse.ui.propertyPages">
-		<page
-			category="hu.blackbelt.judo.meta.jcl.JclDsl"
-			class="hu.blackbelt.judo.meta.jcl.ui.JclDslExecutableExtensionFactory:org.eclipse.xtext.builder.preferences.BuilderPreferencePage"
-			id="hu.blackbelt.judo.meta.jcl.JclDsl.compiler.propertyPage"
-			name="Compiler">
-			<keywordReference id="hu.blackbelt.judo.meta.jcl.ui.keyword_JclDsl"/>
-			<enabledWhen>
-				<adapt type="org.eclipse.core.resources.IProject"/>
-			</enabledWhen>
-			<filter name="projectNature" value="org.eclipse.xtext.ui.shared.xtextNature"/>
-		</page>
-	</extension>
-	<extension point="org.eclipse.ui.menus">
-		<menuContribution locationURI="popup:#TextEditorContext?after=xtext.ui.openDeclaration">
-			<command
-				commandId="org.eclipse.xtext.ui.OpenGeneratedFileCommand"
-				id="hu.blackbelt.judo.meta.jcl.JclDsl.OpenGeneratedCode"
-				style="push">
-				<visibleWhen checkEnabled="false">
-					<reference definitionId="hu.blackbelt.judo.meta.jcl.JclDsl.Editor.opened" />
-				</visibleWhen>
-			</command>
-		</menuContribution>
-	</extension>
-	<extension point="org.eclipse.ui.handlers">
-		<handler
-			class="hu.blackbelt.judo.meta.jcl.ui.JclDslExecutableExtensionFactory:org.eclipse.xtext.ui.generator.trace.OpenGeneratedFileHandler"
-			commandId="org.eclipse.xtext.ui.OpenGeneratedFileCommand">
-			<activeWhen>
-				<reference definitionId="hu.blackbelt.judo.meta.jcl.JclDsl.Editor.opened" />
-			</activeWhen>
-		</handler>
 	</extension>
 	<!-- Quick Outline -->
 	<extension
@@ -391,15 +339,6 @@
 				</visibleWhen>
 			</command>
 		</menuContribution>
-	</extension>
-	<extension point="org.eclipse.ui.preferencePages">
-		<page
-			category="hu.blackbelt.judo.meta.jcl.JclDsl"
-			class="hu.blackbelt.judo.meta.jcl.ui.JclDslExecutableExtensionFactory:org.eclipse.xtext.ui.refactoring.ui.RefactoringPreferencePage"
-			id="hu.blackbelt.judo.meta.jcl.JclDsl.refactoring"
-			name="Refactoring">
-			<keywordReference id="hu.blackbelt.judo.meta.jcl.ui.keyword_JclDsl"/>
-		</page>
 	</extension>
 	<extension point="org.eclipse.compare.contentViewers">
 		<viewer id="hu.blackbelt.judo.meta.jcl.JclDsl.compare.contentViewers"
