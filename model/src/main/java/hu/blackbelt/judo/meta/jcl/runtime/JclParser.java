@@ -5,7 +5,9 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.UUID;
 
 import org.eclipse.emf.common.util.EList;
@@ -88,7 +90,10 @@ public class JclParser {
 			final XtextResource jclResource = (XtextResource) injector().getInstance(XtextResourceSet.class)
 					.createResource(resourceUri, JCL_CONTENT_TYPE);
 			final InputStream in = new ByteArrayInputStream(jclAction.getBytes("UTF-8"));
-			jclResource.load(in, injector().getInstance(XtextResourceSet.class).getLoadOptions());
+            Map<Object, Object> defaultLoadOptions = injector().getInstance(XtextResourceSet.class).getLoadOptions();
+            HashMap<Object, Object> loadOptions = new HashMap<>(defaultLoadOptions);
+            loadOptions.put(XtextResource.OPTION_ENCODING,  "UTF-8");
+			jclResource.load(in, loadOptions);
 
 			return jclResource;
 		} catch (IOException ex) {
