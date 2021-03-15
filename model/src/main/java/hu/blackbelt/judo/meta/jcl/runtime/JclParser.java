@@ -34,7 +34,7 @@ public class JclParser {
 	public static final String JCL_CONTENT_TYPE = "jcl";
 	private static Injector injectorInstance;
 
-	private static Injector injector() {
+	private static synchronized Injector injector() {
 		if (injectorInstance == null) {
 			final long startTs = System.currentTimeMillis();
 			injectorInstance = new JclDslStandaloneSetupGenerated().createInjectorAndDoEMFRegistration();
@@ -48,7 +48,8 @@ public class JclParser {
 	public XtextResource loadJclFromFile(final File jclFile) {
 		final long startTs = System.currentTimeMillis();
 		try {
-			final XtextResource jclResource = (XtextResource) injector().getInstance(XtextResourceSet.class)
+			final XtextResourceSet xtextResourceSet =  injector().getInstance(XtextResourceSet.class);
+			final XtextResource jclResource = (XtextResource) xtextResourceSet
 					.createResource(URI.createFileURI(jclFile.getAbsolutePath()), JCL_CONTENT_TYPE);
 			jclResource.load(new FileInputStream(jclFile),
 					injector().getInstance(XtextResourceSet.class).getLoadOptions());
@@ -64,7 +65,8 @@ public class JclParser {
 	public XtextResource loadJclFromStream(final InputStream stream, final URI resourceUri) {
 		final long startTs = System.currentTimeMillis();
 		try {
-			final XtextResource jclResource = (XtextResource) injector().getInstance(XtextResourceSet.class)
+			final XtextResourceSet xtextResourceSet = injector().getInstance(XtextResourceSet.class);
+			final XtextResource jclResource = (XtextResource) xtextResourceSet
 					.createResource(resourceUri, JCL_CONTENT_TYPE);
 			jclResource.load(stream, injector().getInstance(XtextResourceSet.class).getLoadOptions());
 
@@ -87,7 +89,8 @@ public class JclParser {
 		}
 
 		try {
-			final XtextResource jclResource = (XtextResource) injector().getInstance(XtextResourceSet.class)
+			final XtextResourceSet xtextResourceSet = injector().getInstance(XtextResourceSet.class);
+			final XtextResource jclResource = (XtextResource) xtextResourceSet
 					.createResource(resourceUri, JCL_CONTENT_TYPE);
 			final InputStream in = new ByteArrayInputStream(jclAction.getBytes("UTF-8"));
             Map<Object, Object> defaultLoadOptions = injector().getInstance(XtextResourceSet.class).getLoadOptions();
