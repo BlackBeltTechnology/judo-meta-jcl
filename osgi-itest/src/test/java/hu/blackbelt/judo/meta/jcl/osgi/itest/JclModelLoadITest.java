@@ -1,7 +1,7 @@
 package hu.blackbelt.judo.meta.jcl.osgi.itest;
 
 import static hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel.LoadArguments.jclDslLoadArgumentsBuilder;
-import static hu.blackbelt.judo.meta.jcl.osgi.itest.JclKarafFeatureProvider.getRuntimeFeaturesForMetamodel;
+import static hu.blackbelt.judo.meta.jcl.osgi.itest.KarafFeatureProvider.karafConfig;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -14,6 +14,7 @@ import java.io.ByteArrayInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.util.Iterator;
 import java.util.UUID;
 
@@ -68,9 +69,9 @@ public class JclModelLoadITest {
 	BundleContext bundleContext;
 
 	@Configuration
-	public Option[] config() throws FileNotFoundException {
+	public Option[] config() throws FileNotFoundException, MalformedURLException {
 
-		return combine(getRuntimeFeaturesForMetamodel(this.getClass()),
+		return combine(karafConfig(this.getClass()),
 				mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jcl.osgi")
 						.versionAsInProject()),
 				mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jql.osgi")

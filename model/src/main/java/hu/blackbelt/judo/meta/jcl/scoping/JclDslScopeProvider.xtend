@@ -10,6 +10,6 @@ package hu.blackbelt.judo.meta.jcl.scoping
  * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#scoping
  * on how and when to use it.
  */
-class JclDslScopeProvider extends AbstractJclDslScopeProvider {
+class JclDslScopeProvider { //extends AbstractJclDslScopeProvider {
 
 }
