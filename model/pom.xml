@@ -43,11 +43,41 @@
 						<fileset>
 							<directory>${basedir}/model/generated/</directory>
 						</fileset>
+						<fileset>
+							<directory>${basedir}/../ide/ui/src/main/xtext-gen/</directory>
+							<includes>
+								<include>**/*</include>
+							</includes>
+						</fileset>
+						<fileset>
+							<directory>${basedir}../ide/ui/xtend-gen/</directory>
+							<includes>
+								<include>**/*</include>
+							</includes>
+						</fileset>
+
 					</filesets>
 				</configuration>
 			</plugin>
 
-
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>Generate MWE2 class dependencies</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <includes>hu/blackbelt/judo/meta/jclinternal/JclXtextProjectConfig.java
+                    </includes>
+                </configuration>
+            </plugin>
+            
 			<!-- Generates the Ecore model via MWE2 -->
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
@@ -104,6 +134,7 @@
                              except for /model directory -->
 							<sources>
 								<source>${project.basedir}/src/main/xtext-gen</source>
+								<source>${project.basedir}/xtend-gen</source>
 							</sources>
 						</configuration>
 					</execution>
