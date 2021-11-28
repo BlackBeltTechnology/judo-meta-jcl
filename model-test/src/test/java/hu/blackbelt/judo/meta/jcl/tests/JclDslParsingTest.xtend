@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.^extension.ExtendWith
 
 import static extension org.junit.jupiter.api.Assertions.*
+import hu.blackbelt.judo.meta.jql.jqldsl.TimeLiteral
 
 @ExtendWith(InjectionExtension)
 @InjectWith(JclDslInjectorProvider)
@@ -84,6 +85,11 @@ class JclDslParsingTest {
         val assignTimestamp = "var Timestamp date = `2019-08-08T12:31:41+01:22`".parseStatement as Declaration
         assignTimestamp.noErrors
         "2019-08-08T12:31:41+01:22".assertEquals(((assignTimestamp.right as JclExpression).expression as TimeStampLiteral).value)
+
+        val assignTime = "var Time time = `12:31:41.233`".parseStatement as Declaration
+        assignTime.noErrors
+        "12:31:41.233".assertEquals(((assignTime.right as JclExpression).expression as TimeLiteral).value)
+
     }
 
     @Test
