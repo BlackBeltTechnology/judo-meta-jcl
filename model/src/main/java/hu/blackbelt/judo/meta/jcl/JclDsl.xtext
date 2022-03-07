@@ -18,7 +18,7 @@ Feature returns JclFeature:
 ;
 
 FeatureHead returns JclFeature hidden() :  
-    name=FeatureHeadName (=> call?='(' param=CallParameter? ')')? (WS | ML_COMMENT | SL_COMMENT)*
+    name=FeatureHeadName (=> call=CallParameter )? (WS | ML_COMMENT | SL_COMMENT)*
 ;
 
 FeatureHeadName:
@@ -26,7 +26,7 @@ FeatureHeadName:
 ;
 
 CallParameter hidden(WS, ML_COMMENT, SL_COMMENT):
-    {CallParameter} param = JclAssignable;
+    {CallParameter} '(' param=JclAssignable? ')';
 
 @Override
 OpUnary:
