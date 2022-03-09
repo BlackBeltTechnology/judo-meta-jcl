@@ -23,7 +23,7 @@ class JclDslValidator extends AbstractJclDslValidator {
             val features = (call.reference as NavigationExpression).features
             if (!features.empty) {
                 val lastFeature = features.get(features.size - 1) as JclFeature
-                if (!lastFeature.isCall) {
+                if (lastFeature.call == null) {
                     error("Dangling navigation", JcldslPackage.Literals.EXTENDED_CALL__REFERENCE);
                 }
             }
