@@ -9,7 +9,7 @@
 	</parent>
     
     <artifactId>hu.blackbelt.judo.meta.jcl.ide</artifactId>
-    <name>Judo :: Jql :: Model :: JCL IDE Parent</name>
+    <name>Judo :: Jcl :: Model :: JCL IDE Parent</name>
 	
     <packaging>pom</packaging>
 
