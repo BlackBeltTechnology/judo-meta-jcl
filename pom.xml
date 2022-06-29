@@ -94,7 +94,7 @@
         <karaf-version>4.3.3</karaf-version>
         <cxf-version>3.4.4</cxf-version>
 
-        <osgi-utils-version>1.0.12.20220316_214508_c75030f0_develop</osgi-utils-version>
+        <osgi-utils-version>1.0.12.20220628_205152_6d1b9262_develop</osgi-utils-version>
         <bouncycastle-karaf-features-version>1.61.2</bouncycastle-karaf-features-version>
         <tinybundles-karaf-features-version>1.0.0</tinybundles-karaf-features-version>
         <google-karaf-features-version>1.0.7</google-karaf-features-version>
@@ -108,7 +108,7 @@
         <pax-exam-version>4.13.3</pax-exam-version>
         <log4j.configuration>log4j.properties</log4j.configuration>
 
-        <judo-meta-jql-version>1.0.1.20220618_232004_193cd19d_develop</judo-meta-jql-version>
+        <judo-meta-jql-version>1.0.1.20220629_123627_2802d30e_develop</judo-meta-jql-version>
 
     </properties>
 
