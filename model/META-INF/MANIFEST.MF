@@ -1,12 +1,12 @@
 Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
-Bundle-Name: %pluginName
+Bundle-Name: JUDO JCL Model
 Bundle-SymbolicName: hu.blackbelt.judo.meta.jcl.model;singleton:=true
-Bundle-Version: 1.0.0.qualifier
+Bundle-Version: 1.0.1
 Bundle-ClassPath: .
-Bundle-Vendor: %providerName
+Bundle-Vendor: BlackBelt Technology
 Bundle-Localization: plugin
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-11
 Require-Bundle: org.antlr.runtime;bundle-version="[3.2.0,3.2.1)",
  org.eclipse.emf.common,
  org.eclipse.emf.ecore,
@@ -21,6 +21,7 @@ Export-Package: hu.blackbelt.judo.meta.jcl,
  hu.blackbelt.judo.meta.jcl.jcldsl.util,
  hu.blackbelt.judo.meta.jcl.parser.antlr,
  hu.blackbelt.judo.meta.jcl.parser.antlr.internal,
+ hu.blackbelt.judo.meta.jcl.runtime,
  hu.blackbelt.judo.meta.jcl.scoping,
  hu.blackbelt.judo.meta.jcl.serializer,
  hu.blackbelt.judo.meta.jcl.services,

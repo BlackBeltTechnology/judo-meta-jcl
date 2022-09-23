@@ -14,6 +14,17 @@
           Judo Jcl Model source code.
        </description>
     </category-def>
+    <category-def name="jcl_ide" label="Judo Jcl IDE">
+       <description>
+          Judo Jcl Model IDE integration.
+       </description>
+    </category-def>
+    <category-def name="jcl_ide_source" label="Judo Jcl IDE Source">
+       <description>
+          Judo Jcl Model IDE integration source code
+       </description>
+    </category-def>
+
 
    <feature id="hu.blackbelt.judo.meta.jcl.feature">
       <category name="jcl"/>
@@ -22,10 +33,17 @@
    <feature id="hu.blackbelt.judo.meta.jcl.feature.source">
       <category name="jcl_source"/>
    </feature>
+   
+   <feature id="hu.blackbelt.judo.meta.jcl.ide.feature">
+      <category name="jcl_ide"/>
+   </feature>
 
-   <!-- This is currently ignored by Tycho, see https://bugs.eclipse.org/bugs/show_bug.cgi?id=453708 -->
-   <!-- The tycho plugin 1.5.0 will fix it -->
-   <repository-reference location="http://download.eclipse.org/epsilon/updates/" enabled="true" />
-   <repository-reference location="http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/" enabled="true" />
-   <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.2.0.develop_00011" enabled="true" />
+   <feature id="hu.blackbelt.judo.meta.jcl.ide.feature.source">
+      <category name="jcl_ide_source"/>
+   </feature>
+	
+	<!--
+    <repository-reference location="https://nexus.judo.technology/repository/p2/epsilon-runtime-eclipse/1.4.0.20220616_120313_0d84d4a0_develop" enabled="true" />
+    <repository-reference location="https://nexus.judo.technology/repository/p2/judo-epp-common/4.23.0.20220617_120427_1e370db3_develop" enabled="true" />
+    -->
 </site>
