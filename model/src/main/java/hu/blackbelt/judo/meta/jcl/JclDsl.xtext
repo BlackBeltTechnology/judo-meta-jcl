@@ -1,4 +1,11 @@
 grammar hu.blackbelt.judo.meta.jcl.JclDsl with hu.blackbelt.judo.meta.jql.JqlDsl
+/*
+ * Hidden tokens could be handled better, we should not allow more than one statements on one line.
+ * As ';' is optional for separating statements, parenthesizing can become ambiguous. E.g.
+ * var E e = self.a(self.b()) can be interpreted as:
+ * var E = self.a; (self.b());
+ * So to make it work, currently the FeatureHead rule will not allow whitespace when calling an operation.
+ */
 
 generate jcldsl "http://www.blackbelt.hu/judo/meta/jcl/JclDsl"
 
@@ -6,77 +13,103 @@ JclAction returns JclAction:
     {JclAction} (statements+=Statement)*;
 
 @Override
-Feature:
-    {Feature} name=ID (-> '!' functions+=FunctionCall)*
-    | call=OperationCall;
-
-@Override
-NavigationExpression:
-    base=QualifiedName baseCall=NavigationBaseCall? (=> '!' functions+=FunctionCall)* (=> ('.' | '=>' | '->')
-    features+=Feature)*;
-
-OperationCall:
-    name=ID '(' param=CallParameter? ')' (-> '!' functions+=FunctionCall)*;
-
-NavigationBaseCall:
-    {UnqualifiedCall} '(' param=CallParameter? ')'
+Feature returns JclFeature:
+    ('.' | '->' | '=>') FeatureHead
 ;
 
+FeatureHead returns JclFeature hidden() :  
+    name=FeatureHeadName (=> call=CallParameter )? (WS | ML_COMMENT | SL_COMMENT)*
+;
+
+FeatureHeadName:
+    ID
+;
+
+CallParameter hidden(WS, ML_COMMENT, SL_COMMENT):
+    {CallParameter} '(' param=JclAssignable? ')';
+
+@Override
+OpUnary:
+    'not' | "-" | 'mutable' | 'immutable';
+
 Statement:
-    Declaration
+    ((Declaration
     | ExtendedCall
+    | ReturnStatement
+    | UnsetStatement
+    | DeleteStatement
+    | CreateStatement) ';'?)
     | Block
     | IfStatement
     | ForStatement
     | WhileStatement
-    | ReturnStatement
-    | DeleteStatement;
+    ;
 
     /* This parser rule allows pure navigation expressions as statements, so that must be validated later. 
- * (The cause is that the parser greedily parses reference.operation() as a NavigationExpression, 
+ * (The cause is that the parser greedily parses reference.operation() as a FunctionedExpression, 
  * so we cannot parse that as navigation + operation call.) */
 ExtendedCall:
-    reference=NavigationExpression
-    (operator=(':=' | '+=' | '-=') Right)? ';'?;
+{ExtendedCall} reference=FunctionedExpression (operator=('=' | '+=' | '-=') right=JclAssignable)? 
+;
 
 Block:
     '{' (title=STRING '|')? action=(JclAction) '}';
 
 Declaration:
-    'var' (=> (type=QualifiedName multi?=OpArray? name=ValidId) | name=ValidId) (':=' Right)? ';'?;
+    'var' ((immutable ?= 'immutable') | 'mutable')? type=DeclarationType multi?=OpArray? name=DeclarationName ('=' right=JclAssignable)? ;
+
+DeclarationType:
+	qName = QualifiedName
+;
+
+DeclarationName:
+	ValidId
+;
 
 OpArray:
     '[]';
 
 IfStatement:
-    'if' '(' if=Expression ')'
+    'if' '(' if=JclExpression ')'
     then=Statement
     (=> 'else' else=Statement)?;
 
 ForStatement:
-    'for' '(' variable=ValidId 'in' references=NavigationExpression ')' statement=Statement;
+    'for' '(' variable=ValidId 'in' references=FunctionedExpression ')' statement=Statement;
 
 WhileStatement:
-    'while' '(' expression=Expression ')' statement=Statement;
+    'while' '(' expression=JclExpression ')' statement=Statement;
 
 ReturnStatement:
-    {ReturnStatement} 'return' (=> expression=Expression)?;
+    {ReturnStatement} 'return' (=> expression=JclAssignable)? 
+;
+   
+UnsetStatement:
+    {UnsetStatement} 'unset' (=> expression=FunctionedExpression) 
+;
 
 DeleteStatement:
-    'delete' right=NavigationExpression ';'?;
+    'delete' right=FunctionedExpression ;
 
-fragment Right:
-    right=(Expression | CreateStatement);
-
-CallParameter:
-    {CallParameter} create=CreateStatement | expr=Expression;
-
-CreateStatement:
-    'new' type=QualifiedName
-    '('
-    => (value=Expression
+CreateStatement returns JclAssignable:
+    {CreateStatement} => 'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName
+    '('    
+    (value=JclAssignable
     | assignments+=CreateParameter (',' assignments+=CreateParameter)*)?
-    ')';
+    ')' 
+;
+    
+MultiCreate returns JclAssignable:
+    {MultiCreate}  'new' ((immutable ?= 'immutable') | 'mutable')? type=QualifiedName '[]' '{' (creates+=JclAssignable (',' creates += JclAssignable)*)? '}'
+;
 
+JclExpression returns JclAssignable:
+    {JclExpression} expression = Expression
+;
+
+JclAssignable:
+    (JclExpression | CreateStatement | MultiCreate)
+;
+    
 CreateParameter:
-    name=ValidId ':=' Right;
+    name=ValidId '=' right=JclAssignable;

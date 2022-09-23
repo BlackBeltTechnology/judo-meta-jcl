@@ -7,8 +7,7 @@
 	<parent>
 		<groupId>hu.blackbelt.judo.meta</groupId>
 		<artifactId>hu.blackbelt.judo.meta.jcl</artifactId>
-		<version>1.0.0-SNAPSHOT</version>
-		<relativePath>../</relativePath>
+		<version>${revision}</version>
 	</parent>
 	<artifactId>hu.blackbelt.judo.meta.jcl.model.test</artifactId>
 
@@ -23,39 +22,34 @@
 		</dependency>
 
 		<dependency>
+			<groupId>hu.blackbelt.judo.meta</groupId>
+			<artifactId>hu.blackbelt.judo.meta.jql.model</artifactId>
+			<version>${judo-meta-jql-version}</version>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
 		    <groupId>org.eclipse.xtext</groupId>
 		    <artifactId>org.eclipse.xtext.testing</artifactId>
 		    <scope>test</scope>
 		</dependency>
-		
+
 		<dependency>
-			<groupId>org.eclipse.epsilon</groupId>
-			<artifactId>epsilon-core</artifactId>
-			<version>${epsilon-version}</version>
-			<scope>test</scope>
-		</dependency>
-		
-		<dependency>
-			<groupId>org.eclipse.epsilon</groupId>
-			<artifactId>epsilon-emf</artifactId>
-			<version>${epsilon-version}</version>
+			<groupId>hu.blackbelt.epsilon</groupId>
+			<artifactId>epsilon-runtime-execution</artifactId>
 			<scope>test</scope>
 		</dependency>
 
 		<dependency>
-			<groupId>org.eclipse.jdt</groupId>
-			<artifactId>org.eclipse.jdt.core</artifactId>
+			<groupId>com.google.guava</groupId>
+			<artifactId>guava</artifactId>
+			<version>27.1-jre</version>
+			<scope>test</scope>
 		</dependency>
 		<dependency>
-			<groupId>org.eclipse.jdt</groupId>
-			<artifactId>org.eclipse.jdt.launching</artifactId>
-			<version>3.10.0</version>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<scope>test</scope>
 		</dependency>
-		<dependency>
-			<groupId>org.eclipse.jdt</groupId>
-			<artifactId>org.eclipse.jdt.debug</artifactId>
-			<version>3.10.1</version>
-		</dependency>
-
 	</dependencies>
 </project>

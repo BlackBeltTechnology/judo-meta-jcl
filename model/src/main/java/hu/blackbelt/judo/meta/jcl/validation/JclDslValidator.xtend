@@ -4,27 +4,30 @@
 package hu.blackbelt.judo.meta.jcl.validation
 
 import hu.blackbelt.judo.meta.jcl.jcldsl.ExtendedCall
-import hu.blackbelt.judo.meta.jcl.jcldsl.Feature
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclFeature
 import hu.blackbelt.judo.meta.jcl.jcldsl.JcldslPackage
 import org.eclipse.xtext.validation.Check
+import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression
 
 /**
  * This class contains custom validation rules. 
- *
+ * 
  * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#validation
  */
 class JclDslValidator extends AbstractJclDslValidator {
-	
-	@Check
-	def noDanglingNavigation(ExtendedCall call) {	    
-        if (call.right === null) {
+
+    @Check
+    def noDanglingNavigation(ExtendedCall call) {
+        if (call.right === null && call.reference instanceof NavigationExpression) {
             // no action in the call, so the last feature must be an operation call
-            val features = call.reference.features
-            val lastFeature = features.get(features.size-1) as Feature
-            if (lastFeature.call === null) {
-                error("Dangling navigation", JcldslPackage.Literals.EXTENDED_CALL__REFERENCE);
+            val features = (call.reference as NavigationExpression).features
+            if (!features.empty) {
+                val lastFeature = features.get(features.size - 1) as JclFeature
+                if (lastFeature.call == null) {
+                    error("Dangling navigation", JcldslPackage.Literals.EXTENDED_CALL__REFERENCE);
+                }
             }
         }
-	}
-	
+    }
+
 }

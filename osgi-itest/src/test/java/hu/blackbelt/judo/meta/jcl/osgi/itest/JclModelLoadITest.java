@@ -1,7 +1,27 @@
 package hu.blackbelt.judo.meta.jcl.osgi.itest;
 
+/*-
+ * #%L
+ * Judo :: Jcl :: Model :: OSGi :: Integration Test
+ * %%
+ * Copyright (C) 2018 - 2022 BlackBelt Technology
+ * %%
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License 2.0 which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ * 
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the Eclipse
+ * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
+ * with the GNU Classpath Exception which is
+ * available at https://www.gnu.org/software/classpath/license.html.
+ * 
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ * #L%
+ */
+
 import static hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel.LoadArguments.jclDslLoadArgumentsBuilder;
-import static hu.blackbelt.judo.meta.jcl.osgi.itest.JclKarafFeatureProvider.getRuntimeFeaturesForMetamodel;
+import static hu.blackbelt.judo.meta.jcl.osgi.itest.KarafFeatureProvider.karafConfig;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -14,6 +34,7 @@ import java.io.ByteArrayInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.util.Iterator;
 import java.util.UUID;
 
@@ -45,6 +66,7 @@ import com.google.inject.Injector;
 import hu.blackbelt.judo.meta.jcl.JclDslStandaloneSetupGenerated;
 import hu.blackbelt.judo.meta.jcl.jcldsl.Declaration;
 import hu.blackbelt.judo.meta.jcl.jcldsl.JclAction;
+import hu.blackbelt.judo.meta.jcl.jcldsl.JclExpression;
 import hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel;
 import hu.blackbelt.judo.meta.jcl.jcldsl.runtime.JclDslModel.JclDslValidationException;
 import hu.blackbelt.judo.meta.jql.jqldsl.BinaryOperation;
@@ -67,9 +89,9 @@ public class JclModelLoadITest {
 	BundleContext bundleContext;
 
 	@Configuration
-	public Option[] config() throws FileNotFoundException {
+	public Option[] config() throws FileNotFoundException, MalformedURLException {
 
-		return combine(getRuntimeFeaturesForMetamodel(this.getClass()),
+		return combine(karafConfig(this.getClass()),
 				mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jcl.osgi")
 						.versionAsInProject()),
 				mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jql.osgi")
@@ -78,7 +100,7 @@ public class JclModelLoadITest {
 
 	@Test
     public void testCreateModel() throws IOException, JclDslValidationException {
-        String jclString = "var integer i := 2 * 2";
+        String jclString = "var integer i = 2 * 2";
         URI uri = URI.createURI("urn:" + UUID.randomUUID());
         Injector injector = new JclDslStandaloneSetupGenerated().createInjectorAndDoEMFRegistration();
         Resource.Factory.Registry.INSTANCE.getContentTypeToFactoryMap().put("jcl",
@@ -90,7 +112,7 @@ public class JclModelLoadITest {
         Iterator<EObject> iterator = jclResource.getContents().iterator();
         JclAction action = (JclAction) iterator.next();
         Declaration declaration = (Declaration) action.getStatements().get(0);
-        JqlExpression jqlExpression = (JqlExpression) declaration.getRight();
+        JqlExpression jqlExpression = (JqlExpression) ((JclExpression)declaration.getRight()).getExpression();
         assertTrue(jqlExpression instanceof BinaryOperation);
         JclDslModel jclDslModel = JclDslModel.loadJclDslModel(jclDslLoadArgumentsBuilder()
 		 .uri(uri)
