@@ -73,7 +73,6 @@ and UI provided for default editor.
 
 The following plugins have to be installed to work:
 - m2e
-- epsilon
 - modeling tools
 
 Or you can use prebuilt Judo eclipse.
