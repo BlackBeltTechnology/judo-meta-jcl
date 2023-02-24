@@ -54,19 +54,9 @@ import static java.util.Optional.ofNullable;
 
 @Component(immediate = true)
 @Slf4j
-@Designate(ocd = JclDslModelBundleTracker.TrackerConfig.class)
 public class JclDslModelBundleTracker {
 
     public static final String JCLDSL_MODELS = "JclDsl-Models";
-
-    @ObjectClassDefinition(name="JclDsl Model Bundle TTracker")
-    public @interface TrackerConfig {
-        @AttributeDefinition(
-                name = "Tags",
-                description = "Which tags are on the loaded model when there is no one defined in bundle"
-        )
-        String tags() default "";
-    }
 
     @Reference
     BundleTrackerManager bundleTrackerManager;
@@ -75,11 +65,8 @@ public class JclDslModelBundleTracker {
 
     Map<String, JclDslModel> jclModels = new HashMap<>();
 
-    TrackerConfig config;
-
     @Activate
-    public void activate(final ComponentContext componentContext, final TrackerConfig trackerConfig) {
-        this.config = trackerConfig;
+    public void activate(final ComponentContext componentContext) {
         bundleTrackerManager.registerBundleCallback(this.getClass().getName(),
                 new JclDslRegisterCallback(componentContext.getBundleContext()),
                 new JclDslUnregisterCallback(),
@@ -117,29 +104,21 @@ public class JclDslModelBundleTracker {
                 if (jclModelRegistrations.containsKey(key)) {
                     log.error("JclDsl model already loaded: " + key);
                 } else {
-                    if (params.containsKey(JclDslModel.META_VERSION_RANGE)) {
-                        VersionRange versionRange = new VersionRange(params.get(JclDslModel.META_VERSION_RANGE).replaceAll("\"", ""));
-                        if (versionRange.includes(bundleContext.getBundle().getVersion())) {
-                            // Unpack model
-                            try {
-                                JclDslModel jclModel = loadJclDslModel(jclDslLoadArgumentsBuilder()
-                                        .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
-                                        .name(params.get(JclDslModel.NAME))
-                                        .version(trackedBundle.getVersion().toString())
-                                        .checksum(Optional.ofNullable(params.get(JclDslModel.CHECKSUM)).orElse("notset"))
-                                        .tags(Stream.of(ofNullable(params.get(JclDslModel.TAGS)).orElse(config.tags()).split(",")).collect(Collectors.toSet()))
-                                        .acceptedMetaVersionRange(Optional.of(versionRange.toString()).orElse("[0,99)")));
+                    // Unpack model
+                    try {
+                        JclDslModel jclModel = loadJclDslModel(jclDslLoadArgumentsBuilder()
+                                .inputStream(trackedBundle.getEntry(params.get("file")).openStream())
+                                .name(params.get(JclDslModel.NAME))
+                                .version(trackedBundle.getVersion().toString()));
 
-                                log.info("Registering JclDsl model: " + jclModel);
+                        log.info("Registering JclDsl model: " + jclModel);
 
-                                ServiceRegistration<JclDslModel> modelServiceRegistration = bundleContext.registerService(JclDslModel.class, jclModel, jclModel.toDictionary());
-                                jclModels.put(key, jclModel);
-                                jclModelRegistrations.put(key, modelServiceRegistration);
+                        ServiceRegistration<JclDslModel> modelServiceRegistration = bundleContext.registerService(JclDslModel.class, jclModel, jclModel.toDictionary());
+                        jclModels.put(key, jclModel);
+                        jclModelRegistrations.put(key, modelServiceRegistration);
 
-                            } catch (IOException | JclDslModel.JclDslValidationException e) {
-                                log.error("Could not load Psm model: " + params.get(JclDslModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
-                            }
-                        }
+                    } catch (IOException | JclDslModel.JclDslValidationException e) {
+                        log.error("Could not load Psm model: " + params.get(JclDslModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
