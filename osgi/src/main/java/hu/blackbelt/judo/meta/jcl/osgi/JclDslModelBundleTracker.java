@@ -118,7 +118,7 @@ public class JclDslModelBundleTracker {
                         jclModelRegistrations.put(key, modelServiceRegistration);
 
                     } catch (IOException | JclDslModel.JclDslValidationException e) {
-                        log.error("Could not load Psm model: " + params.get(JclDslModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
+                        log.error("Could not load JclDsl model: " + params.get(JclDslModel.NAME) + " from bundle: " + trackedBundle.getBundleId(), e);
                     }
                 }
             }
