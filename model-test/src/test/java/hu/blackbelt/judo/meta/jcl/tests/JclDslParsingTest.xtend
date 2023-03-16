@@ -35,7 +35,7 @@ import hu.blackbelt.judo.meta.jql.jqldsl.TimeLiteral
 class JclDslParsingTest {
     @Inject
     ParseHelper<JclAction> parseHelper
-    
+
     @Test
     def void comment() {
         '''
@@ -60,7 +60,7 @@ class JclDslParsingTest {
     @Test
     def void assignment() {
         val assignDeclaration = "var integer max = 2 * 2".parseStatement as Declaration
-        assignDeclaration.noErrors        
+        assignDeclaration.noErrors
         val simpleAssign = "max = 20".parseStatement
         simpleAssign.noErrors
         val reAssign = "min = max".parseStatement as ExtendedCall
@@ -75,13 +75,13 @@ class JclDslParsingTest {
 //        "person".assertEquals(memberAssign.reference.base.name)
         "John Doe".assertEquals(((memberAssign.right as JclExpression).expression as StringLiteral).value)
     }
-    
+
     @Test
-    def void assignTemporal(){ 
+    def void assignTemporal(){
         val assignDate = "var Date date = `2019-08-08`".parseStatement as Declaration
         assignDate.noErrors
         "2019-08-08".assertEquals(((assignDate.right as JclExpression).expression as DateLiteral).value)
-        
+
         val assignTimestamp = "var Timestamp date = `2019-08-08T12:31:41+01:22`".parseStatement as Declaration
         assignTimestamp.noErrors
         "2019-08-08T12:31:41+01:22".assertEquals(((assignTimestamp.right as JclExpression).expression as TimeStampLiteral).value)
@@ -113,7 +113,7 @@ class JclDslParsingTest {
         val createInCreate = "var Person p = new Person (other = new Other())".parseStatement
         createInCreate.noErrors
     }
-    
+
     @Test
     def void createStatementMultiContainment() {
         val createInCreate = "var Person p = new Person (other = new Other[] { new Other( name = 'Other1' ), new Other( name = 'Other2', age = (2+2) ) })".parseStatement
@@ -129,18 +129,18 @@ class JclDslParsingTest {
         "children".assertEquals((simpleAdd.reference as NavigationExpression).features.get(0).name)
         "child".assertEquals(((simpleAdd.right as JclExpression).expression as NavigationExpression).QName.name)
     }
-    
+
     @Test
     def void deleteStatement() {
         val simpleDelete = "delete person".parseStatement
         val qualifiedDelete = "delete model::entities::Product".parseStatement
     }
-    
+
     @Test
     def void unsetStatement() {
         var statement = "unset product.category".parseStatement
     }
-    
+
 
     @Test
     def void block() {
@@ -150,16 +150,16 @@ class JclDslParsingTest {
         "My first block".assertEquals(block.title)
         1.assertEquals(block.action.statements.size)
         var action = '''
-            { "My first block" | 
-            	var integer max = 10
-            	var model::types::integer min = 10 * max
-            	
-            	{ "My second block" | }
-            	
-            	{ 
-            		max = 20
-            		min = max
-            	}
+            { "My first block" |
+                var integer max = 10
+                var model::types::integer min = 10 * max
+
+                { "My second block" | }
+
+                {
+                    max = 20
+                    min = max
+                }
             }
         '''.parse
         var block1 = action.statements.get(0) as Block
@@ -191,8 +191,8 @@ class JclDslParsingTest {
         blockIf.noErrors
         val simpleElse = '''
             if (a < 2) {
-            	a = a+1
-            	b = b-1
+                a = a+1
+                b = b-1
             } else b = b+1
         '''.parseStatement
         simpleElse.noErrors
@@ -245,16 +245,16 @@ class JclDslParsingTest {
     @Test
     def void lambdaCall() {
         val filter = '''
-            var integer a = 
-            	self.Product
-            		!filter(
-            			p | p.a < 
-            				p.operation().op2(new pack::B(q = 1)).attr)
-            		!count()
+            var integer a =
+                self.Product
+                    !filter(
+                        p | p.a <
+                            p.operation().op2(new pack::B(q = 1)).attr)
+                    !count()
         '''.parseStatement
         filter.noErrors
     }
-    
+
     @Test
     def void returnVar() {
         var result = '''
@@ -284,7 +284,7 @@ class JclDslParsingTest {
         assertTrue(multi.expression instanceof MultiCreate)
 
     }
-    
+
     @Test
     def void immutable() {
         var s1 = 'var immutable entities::Student s = new immutable Student()'.parseStatement
@@ -303,31 +303,31 @@ class JclDslParsingTest {
         '''.parse
         s5.noErrors
         var s6 = '''
-         for (p in (immutable products)) { } 
+         for (p in (immutable products)) { }
         '''.parse
         s6.noErrors
         var s7 = '''
-         (mutable products.categories) += cat 
+         (mutable products.categories) += cat
         '''.parse
-        s7.noErrors        
+        s7.noErrors
     }
-    
+
     @Test
     def void testSpawn() {
-    	var s1 = 'var entities::Student s = person as entities::Student'.parse
-    	s1.noErrors
-    	var s2 = 'var entities::Student s = mutable input as entities::Student'.parse
-    	s2.noErrors
-    	var s3 = 'var entities::Student \\as = mutable (input)'.parse
-    	s3.noErrors
-    	var s32 = 'var entities::Student s = mutable (input as entities::Student)'.parse
-    	s32.noErrors
-    	var s33 = 'var entities::Student s = (mutable input) as entities::Student'.parse
-    	s33.noErrors
-    	var s4 = 'var types::String name = (mutable input).studentName'.parse
-    	s4.noErrors
-		var s42 = 'var types::String name = (mutable input as entities::Student).studentName'.parse
-    	s42.noErrors
+        var s1 = 'var entities::Student s = person as entities::Student'.parse
+        s1.noErrors
+        var s2 = 'var entities::Student s = mutable input as entities::Student'.parse
+        s2.noErrors
+        var s3 = 'var entities::Student \\as = mutable (input)'.parse
+        s3.noErrors
+        var s32 = 'var entities::Student s = mutable (input as entities::Student)'.parse
+        s32.noErrors
+        var s33 = 'var entities::Student s = (mutable input) as entities::Student'.parse
+        s33.noErrors
+        var s4 = 'var types::String name = (mutable input).studentName'.parse
+        s4.noErrors
+        var s42 = 'var types::String name = (mutable input as entities::Student).studentName'.parse
+        s42.noErrors
     }
 
     def Statement parseStatement(CharSequence s) {
