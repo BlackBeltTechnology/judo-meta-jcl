@@ -9,7 +9,7 @@ package hu.blackbelt.judo.meta.jcl
  */
 class JclDslStandaloneSetup extends JclDslStandaloneSetupGenerated {
 
-	def static void doSetup() {
-		new JclDslStandaloneSetup().createInjectorAndDoEMFRegistration()
-	}
+    def static void doSetup() {
+        new JclDslStandaloneSetup().createInjectorAndDoEMFRegistration()
+    }
 }
