@@ -14,7 +14,7 @@ import hu.blackbelt.judo.meta.jcl.jcldsl.Statement
 import hu.blackbelt.judo.meta.jql.jqldsl.DateLiteral
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression
 import hu.blackbelt.judo.meta.jql.jqldsl.StringLiteral
-import hu.blackbelt.judo.meta.jql.jqldsl.TimeStampLiteral
+import hu.blackbelt.judo.meta.jql.jqldsl.TimestampLiteral
 import java.util.List
 import org.eclipse.emf.ecore.EObject
 import org.eclipse.xtext.resource.XtextResource
@@ -84,7 +84,7 @@ class JclDslParsingTest {
         
         val assignTimestamp = "var Timestamp date = `2019-08-08T12:31:41+01:22`".parseStatement as Declaration
         assignTimestamp.noErrors
-        "2019-08-08T12:31:41+01:22".assertEquals(((assignTimestamp.right as JclExpression).expression as TimeStampLiteral).value)
+        "2019-08-08T12:31:41+01:22".assertEquals(((assignTimestamp.right as JclExpression).expression as TimestampLiteral).value)
 
         val assignTime = "var Time time = `12:31:41.233`".parseStatement as Declaration
         assignTime.noErrors
