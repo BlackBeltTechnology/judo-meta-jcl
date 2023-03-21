@@ -10,8 +10,8 @@ import org.eclipse.xtext.validation.Check
 import hu.blackbelt.judo.meta.jql.jqldsl.NavigationExpression
 
 /**
- * This class contains custom validation rules. 
- * 
+ * This class contains custom validation rules.
+ *
  * See https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#validation
  */
 class JclDslValidator extends AbstractJclDslValidator {
