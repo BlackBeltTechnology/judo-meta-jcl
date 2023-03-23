@@ -9,13 +9,13 @@ package hu.blackbelt.judo.meta.jcl.osgi.itest;
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License 2.0 which is available at
  * http://www.eclipse.org/legal/epl-2.0.
- * 
+ *
  * This Source Code may also be made available under the following Secondary
  * Licenses when the conditions for such availability set forth in the Eclipse
  * Public License, v. 2.0 are satisfied: GNU General Public License, version 2
  * with the GNU Classpath Exception which is
  * available at https://www.gnu.org/software/classpath/license.html.
- * 
+ *
  * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
  * #L%
  */
@@ -77,28 +77,28 @@ import hu.blackbelt.osgi.utils.osgi.api.BundleTrackerManager;
 @ExamReactorStrategy(PerClass.class)
 public class JclModelLoadITest {
 
-	public static final String HU_BLACKBELT_JUDO_META_JCL_OSGI = "hu.blackbelt.judo.meta.jcl.osgi";
+    public static final String HU_BLACKBELT_JUDO_META_JCL_OSGI = "hu.blackbelt.judo.meta.jcl.osgi";
 
-	@Inject
-	LogService log;
+    @Inject
+    LogService log;
 
-	@Inject
-	protected BundleTrackerManager bundleTrackerManager;
+    @Inject
+    protected BundleTrackerManager bundleTrackerManager;
 
-	@Inject
-	BundleContext bundleContext;
+    @Inject
+    BundleContext bundleContext;
 
-	@Configuration
-	public Option[] config() throws FileNotFoundException, MalformedURLException {
+    @Configuration
+    public Option[] config() throws FileNotFoundException, MalformedURLException {
 
-		return combine(karafConfig(this.getClass()),
-				mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jcl.osgi")
-						.versionAsInProject()),
-				mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jql.osgi")
-						.versionAsInProject()));
-	}
+        return combine(karafConfig(this.getClass()),
+                mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jcl.osgi")
+                        .versionAsInProject()),
+                mavenBundle(maven().groupId("hu.blackbelt.judo.meta").artifactId("hu.blackbelt.judo.meta.jql.osgi")
+                        .versionAsInProject()));
+    }
 
-	@Test
+    @Test
     public void testCreateModel() throws IOException, JclDslValidationException {
         String jclString = "var integer i = 2 * 2";
         URI uri = URI.createURI("urn:" + UUID.randomUUID());
@@ -115,18 +115,18 @@ public class JclModelLoadITest {
         JqlExpression jqlExpression = (JqlExpression) ((JclExpression)declaration.getRight()).getExpression();
         assertTrue(jqlExpression instanceof BinaryOperation);
         JclDslModel jclDslModel = JclDslModel.loadJclDslModel(jclDslLoadArgumentsBuilder()
-		 .uri(uri)
-		 .resourceSet(jclResource.getResourceSet())
-		 .name("test")
-		 .build());
+         .uri(uri)
+         .resourceSet(jclResource.getResourceSet())
+         .name("test")
+         .build());
         Resource output = new XMIResourceImpl(URI.createFileURI("target/classes/sample-jcl-" + UUID.randomUUID() + ".model"));
         output.getContents().addAll(EcoreUtil.copyAll(jclDslModel.getResource().getContents()));
         output.save(ImmutableMap.of(XMIResource.OPTION_ENCODING, "UTF-8"));
     }
 
-	@Test
-	public void testBundleActive() {
-		assertNotNull(getBundle(bundleContext, HU_BLACKBELT_JUDO_META_JCL_OSGI));
-		assertEquals(Bundle.ACTIVE, getBundle(bundleContext, HU_BLACKBELT_JUDO_META_JCL_OSGI).getState());
-	}
+    @Test
+    public void testBundleActive() {
+        assertNotNull(getBundle(bundleContext, HU_BLACKBELT_JUDO_META_JCL_OSGI));
+        assertEquals(Bundle.ACTIVE, getBundle(bundleContext, HU_BLACKBELT_JUDO_META_JCL_OSGI).getState());
+    }
 }
