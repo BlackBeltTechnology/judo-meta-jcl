@@ -10,13 +10,13 @@ package hu.blackbelt.judo.meta.jcl.ui.quickfix
  */
 class JclDslQuickfixProvider {
 
-//	@Fix(JclDslValidator.INVALID_NAME)
-//	def capitalizeName(Issue issue, IssueResolutionAcceptor acceptor) {
-//		acceptor.accept(issue, 'Capitalize name', 'Capitalize the name.', 'upcase.png') [
-//			context |
-//			val xtextDocument = context.xtextDocument
-//			val firstLetter = xtextDocument.get(issue.offset, 1)
-//			xtextDocument.replace(issue.offset, 1, firstLetter.toUpperCase)
-//		]
-//	}
+//    @Fix(JclDslValidator.INVALID_NAME)
+//    def capitalizeName(Issue issue, IssueResolutionAcceptor acceptor) {
+//        acceptor.accept(issue, 'Capitalize name', 'Capitalize the name.', 'upcase.png') [
+//            context |
+//            val xtextDocument = context.xtextDocument
+//            val firstLetter = xtextDocument.get(issue.offset, 1)
+//            xtextDocument.replace(issue.offset, 1, firstLetter.toUpperCase)
+//        ]
+//    }
 }

@@ -13,8 +13,8 @@ import org.eclipse.xtext.util.Modules2
  */
 class JclDslIdeSetup extends JclDslStandaloneSetup {
 
-	override createInjector() {
-		Guice.createInjector(Modules2.mixin(new JclDslRuntimeModule, new JclDslIdeModule))
-	}
-	
+    override createInjector() {
+        Guice.createInjector(Modules2.mixin(new JclDslRuntimeModule, new JclDslIdeModule))
+    }
+
 }
