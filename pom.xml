@@ -83,9 +83,9 @@
         <maven.compiler.target>17</maven.compiler.target>
         <tycho-version>4.0.1</tycho-version>
 
-        <emf-genmodel-generator-version>1.1.1.20230816_141338_7651126f_develop</emf-genmodel-generator-version>
-        <judo-genmodel-generator-version>1.1.2.20230817_040753_e7239666_develop</judo-genmodel-generator-version>
-        <judo-epp-common-version>4.28.0.20230816_170803_6fcb8b9d_develop</judo-epp-common-version>
+        <emf-genmodel-generator-version>1.1.1.20230906_121549_0a27d76c_develop</emf-genmodel-generator-version>
+        <judo-genmodel-generator-version>1.1.2.20230907_040558_3c0bd49b_develop</judo-genmodel-generator-version>
+        <judo-epp-common-version>4.28.0.20230906_120856_d4e5f2a0_develop</judo-epp-common-version>
 
         <xtext-version>2.31.0</xtext-version>
         <emf-mwe2-launch-version>2.14.0</emf-mwe2-launch-version>
@@ -103,7 +103,7 @@
         <karaf-features-version>2.0.2.20230905_072320_beae5b1f_develop</karaf-features-version>
         <pax-exam-version>4.13.3</pax-exam-version>
 
-        <judo-meta-jql-version>1.0.4.20230826_225514_58320bd9_develop</judo-meta-jql-version>
+        <judo-meta-jql-version>1.0.4.20230907_040817_9ec3c48b_develop</judo-meta-jql-version>
 
         <!-- Define overridable properties for tycho-surefire-plugin -->
         <platformSystemProperties />
