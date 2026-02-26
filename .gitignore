@@ -57,7 +57,8 @@ wercker.env
 .release
 **/.flattened-pom.xml
 **/.antlr-generator-3.2.0-patch.jar
-.claude
+.claude/commands/opsx
+.claude/skills/openspec-*.md
 .gemini
 .opencode
 .agent
