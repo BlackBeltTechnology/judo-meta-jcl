@@ -49,12 +49,12 @@ gitGraph
     checkout develop
     merge release/1.0-beta1 id: "merge release to dev"
 
-    checkout main
+    checkout master
     merge release/1.0-beta1 id: "release 1.0"
 
     branch hotfix/JNG-6 order: 6
     commit id: "hotfix JNG-6"
-    checkout main
+    checkout master
     merge hotfix/JNG-6 id: "apply hotfix"
     checkout develop
     merge hotfix/JNG-6 id: "hotfix to dev"
