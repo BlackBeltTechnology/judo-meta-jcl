@@ -1,0 +1,55 @@
+# judo-meta-jcl
+
+> Defines the JCL (JUDO Computed Language) metamodel — a typed expression and statement DSL that extends JQL (JUDO Query Language) with imperative constructs for the JUDO platform.
+
+Key facts:
+- Java 21, Maven 3.9.4 with Tycho 4.0.13 (Eclipse plugin build)
+- Xtext 2.39.0 grammar generating ANTLR parser, EMF Ecore model, validators, and Eclipse IDE tooling
+- Multi-module project: 10 modules across core, packaging, IDE, and testing layers
+- Extends judo-meta-jql with variable declarations, control flow, CRUD operations, and object navigation
+- Packaged for Eclipse plugin, standalone Java, and OSGi bundle runtimes
+- License: Eclipse Public License 2.0 (EPL-2.0)
+
+## Docs
+
+- [README.md](README.md): Project overview, compilation, installation, and troubleshooting
+- [AGENTS.md](AGENTS.md): Developer guide with build commands, module descriptions, and coding conventions
+- [.github/CIFLOW.md](.github/CIFLOW.md): CI/CD workflow diagrams, branching strategy, and version policy
+
+## Modules — Core
+
+- [model/pom.xml](model/pom.xml): Xtext grammar (JclDsl.xtext), MWE2 code generation, Ecore metamodel, runtime parser, validator, and scope provider
+- [model-test/pom.xml](model-test/pom.xml): JUnit 5 + Xtend parsing and validation tests covering declarations, control flow, lambdas, and type casting
+
+## Modules — Packaging
+
+- [osgi/pom.xml](osgi/pom.xml): OSGi bundle wrapping the model for non-Eclipse containers with automatic JCL model discovery
+- [feature/feature.xml](feature/feature.xml): Eclipse feature descriptor for P2 installation of the model plugin
+- [site/pom.xml](site/pom.xml): Eclipse P2 update site aggregating all features for distribution
+
+## Modules — IDE
+
+- [ide/pom.xml](ide/pom.xml): Parent module for IDE support
+- [ide/ide-common/pom.xml](ide/ide-common/pom.xml): Common IDE utilities and scope providers shared across IDE modules
+- [ide/ui/pom.xml](ide/ui/pom.xml): Eclipse editor integration — content assist, labels, outline, and quickfix providers
+- [ide/feature/feature.xml](ide/feature/feature.xml): Eclipse feature packaging IDE plugins for distribution
+
+## Modules — Integration Testing
+
+- [osgi-itest/pom.xml](osgi-itest/pom.xml): Pax Exam integration tests in Apache Karaf verifying bundle loading and service registration
+
+## Depends on
+
+- [judo-meta-jql](../judo-meta-jql): models/judo-meta-jql
+- [osgi-utils](../../runtime/osgi-utils): runtime/osgi-utils
+
+## Used by
+
+- [judo-jcl-ide-eclipse](../../eclipse/judo-jcl-ide-eclipse): eclipse/judo-jcl-ide-eclipse
+- [judo-meta-script](../judo-meta-script): models/judo-meta-script
+- [judo-tatami](../../runtime/judo-tatami): runtime/judo-tatami
+
+## Optional
+
+- [.github/workflows/build.yml](.github/workflows/build.yml): CI/CD pipeline (build, deploy, release)
+- [pom.xml](pom.xml): Root parent POM with dependency versions, profiles, and plugin configuration
