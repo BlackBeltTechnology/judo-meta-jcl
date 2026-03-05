@@ -40,14 +40,14 @@ Key facts:
 
 ## Depends on
 
-- [judo-meta-jql](../judo-meta-jql): models/judo-meta-jql
-- [osgi-utils](../../runtime/osgi-utils): runtime/osgi-utils
+- [judo-meta-jql](../judo-meta-jql): JQL metamodel — Xtext-based declarative query language
+- [osgi-utils](../../runtime/osgi-utils): OSGi utility library — lifecycle tracking, config monitoring, ranked services
 
 ## Used by
 
-- [judo-jcl-ide-eclipse](../../eclipse/judo-jcl-ide-eclipse): eclipse/judo-jcl-ide-eclipse
-- [judo-meta-script](../judo-meta-script): models/judo-meta-script
-- [judo-tatami](../../runtime/judo-tatami): runtime/judo-tatami
+- [judo-jcl-ide-eclipse](../../eclipse/judo-jcl-ide-eclipse): Eclipse plugin for JCL script editing in Sirius modeler
+- [judo-meta-script](../judo-meta-script): Script metamodel — typed scripting language with ASM/ESM adapters
+- [judo-tatami](../../runtime/judo-tatami): Model transformation pipeline — ESM/PSM to deployable application artifacts
 
 ## Optional
 
