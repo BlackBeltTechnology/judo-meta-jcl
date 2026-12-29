@@ -93,7 +93,7 @@ judo-meta-jcl/
 - **Maven Wrapper** (`./mvnw`) included for reproducible builds
 - **JUnit 5.9.1** (Jupiter) — unit testing
 - **Pax Exam 4.13.5** + **Apache Karaf 4.4.7** — OSGi integration testing
-- **JaCoCo 0.8.12** — code coverage
+- **JaCoCo 0.8.16** — code coverage
 - **SonarQube** (Maven plugin 3.9.1) — static analysis (runs on `develop` branch in CI)
 - **Apache Felix maven-bundle-plugin 6.0.0** — OSGi bundle generation
 - **Flatten Maven Plugin** — CI/CD-friendly version management
