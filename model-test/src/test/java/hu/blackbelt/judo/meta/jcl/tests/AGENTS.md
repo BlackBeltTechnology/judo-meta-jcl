@@ -4,5 +4,5 @@ Xtext parser tests and test injector for the JCL DSL. Tests run with `@InjectWit
 
 | File | Purpose |
 | --- | --- |
-| `JclDslInjectorProvider.java` | Xtext test injector. `getInjector()` creates the injector once via `internalCreateInjector()`, which wraps `JclDslStandaloneSetup` and overrides `createRuntimeModule()`. Static block calls `GlobalRegistries.initializeDefaults()`. |
-| `JclDslParsingTest.xtend` | Xtext parser tests, one per statement kind: `declaration`, `assignment`, `createStatement`, `ifStatement`, `forStatement`, `returnNew`, `testSpawn`. `noErrors(EObject)` asserts a parse result has no errors. `comment()` only parses and asserts nothing. |
+| `JclDslInjectorProvider.java` | Xtext test injector. `getInjector()` creates the injector once via `internalCreateInjector()`, which subclasses `JclDslStandaloneSetup` and overrides its `createInjector()` to use `createRuntimeModule()`. Static block calls `GlobalRegistries.initializeDefaults()`. |
+| `JclDslParsingTest.xtend` | Xtext parser tests for statements, calls, blocks, immutability and `as` casts; none for while loops. `noErrors(EObject)` asserts a parse result has no errors. `comment`, `deleteStatement` and `unsetStatement` parse without checking errors. |
