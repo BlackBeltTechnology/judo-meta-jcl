@@ -73,7 +73,7 @@ judo-meta-jcl/
 | Module | Type | Purpose |
 |--------|------|---------|
 | `model-test/` | pom | JUnit 5 with Xtext test extensions. `JclDslParsingTest.xtend` covers: comments, declarations, assignments, temporal types, create statements, blocks, control flow, calls, lambdas, returns, immutability, type casting. Uses `JclDslInjectorProvider` for Guice setup. |
-| `osgi-itest/` | pom | Pax Exam 4.13.5 tests in Apache Karaf 4.4.7. `JclModelLoadITest` verifies bundle loading and service registration. |
+| `osgi-itest/` | pom | Pax Exam 4.13.5 tests in Apache Karaf 4.5.1. `JclModelLoadITest` verifies bundle loading and service registration. |
 
 ## Technology Stack
 
@@ -92,7 +92,7 @@ judo-meta-jcl/
 - **Maven 3.9.4** with **Tycho 4.0.13** for Eclipse plugin builds
 - **Maven Wrapper** (`./mvnw`) included for reproducible builds
 - **JUnit 5.9.1** (Jupiter) — unit testing
-- **Pax Exam 4.13.5** + **Apache Karaf 4.4.7** — OSGi integration testing
+- **Pax Exam 4.13.5** + **Apache Karaf 4.5.1** — OSGi integration testing
 - **JaCoCo 0.8.16** — code coverage
 - **SonarQube** (Maven plugin 3.9.1) — static analysis (runs on `develop` branch in CI)
 - **Apache Felix maven-bundle-plugin 6.0.0** — OSGi bundle generation
