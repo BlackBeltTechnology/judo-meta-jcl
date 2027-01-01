@@ -140,12 +140,6 @@ judo-meta-jcl/
 | File | Purpose |
 |------|---------|
 | `pom.xml` | Root parent POM with all dependency versions, profiles, and plugin configuration |
-| `model/src/main/java/hu/blackbelt/judo/meta/jcl/JclDsl.xtext` | Xtext grammar defining the JCL language |
-| `model/src/main/java/hu/blackbelt/judo/meta/jclinternal/GenerateJclDsl.mwe2` | MWE2 workflow for Xtext code generation |
-| `model/src/main/java/hu/blackbelt/judo/meta/jcl/runtime/JclParser.java` | Standalone runtime parser entry point |
-| `model/src/main/java/hu/blackbelt/judo/meta/jcl/validation/JclDslValidator.xtend` | Custom validation rules (e.g., `noDanglingNavigation`) |
-| `model/src/main/java/hu/blackbelt/judo/meta/jcl/JclDslRuntimeModule.xtend` | Guice bindings (binds `JqlTerminalConverters`) |
-| `osgi/src/main/java/hu/blackbelt/judo/meta/jcl/osgi/JclDslModelBundleTracker.java` | OSGi bundle tracker for auto-loading JCL models |
 | `.maven.xml` | Maven settings template with Nexus repository configuration |
 | `.mvn/extensions.xml` | Maven wagon extensions for WebDAV support |
 | `.mvn/jvm.config` | JVM configuration for Maven builds |
